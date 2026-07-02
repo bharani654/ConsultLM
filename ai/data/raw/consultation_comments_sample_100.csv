@@ -1,0 +1,101 @@
+id,comment,sentiment,emotion,topic,recommendation,confidence_score
+CLM-SAMPLE-001,"The clinic appointment reminder system has reduced missed visits in our area and should be continued.",Positive,approval,healthcare,support_current_plan,0.94
+CLM-SAMPLE-002,"The proposed evening health center hours would help working families access care after shifts.",Positive,hope,healthcare,support_current_plan,0.91
+CLM-SAMPLE-003,"The vaccination outreach van is a practical service for older residents who cannot travel far.",Positive,gratitude,healthcare,support_current_plan,0.93
+CLM-SAMPLE-004,"I support the plan to add mental health counselors at community clinics because waiting times are too long now.",Positive,approval,healthcare,request_service_improvement,0.88
+CLM-SAMPLE-005,"The free health screening camp was well organized and should be offered in more wards.",Positive,gratitude,healthcare,request_service_improvement,0.95
+CLM-SAMPLE-006,"Publishing clinic waiting times online would be useful and would improve trust in the service.",Positive,trust,healthcare,modify_plan,0.86
+CLM-SAMPLE-007,"The new maternal health helpline gives clear guidance and makes the scheme easier to use.",Positive,trust,healthcare,support_current_plan,0.92
+CLM-SAMPLE-008,"I welcome the proposal to stock essential medicines at primary health centers before monsoon season.",Positive,approval,healthcare,support_current_plan,0.9
+CLM-SAMPLE-009,"The ambulance response pilot has made emergency care feel more reliable in remote villages.",Positive,trust,healthcare,support_current_plan,0.89
+CLM-SAMPLE-010,"Adding disability access ramps at health offices is a necessary and positive step.",Positive,approval,healthcare,support_current_plan,0.96
+CLM-SAMPLE-011,"The local hospital still sends patients away because basic diagnostic machines are not working.",Negative,frustration,healthcare,request_service_improvement,0.94
+CLM-SAMPLE-012,"The health insurance desk is confusing and people are being asked for the same papers repeatedly.",Negative,confusion,healthcare,request_service_improvement,0.9
+CLM-SAMPLE-013,"Cutting funds for rural clinics would make care worse for people who already travel long distances.",Negative,concern,healthcare,oppose_current_plan,0.93
+CLM-SAMPLE-014,"The medicine supply chain is unreliable and patients should not have to buy covered drugs privately.",Negative,anger,healthcare,request_service_improvement,0.92
+CLM-SAMPLE-015,"There is no clear complaint process when sanitation at the public hospital is poor.",Negative,disappointment,healthcare,request_information,0.87
+CLM-SAMPLE-016,"The proposed user fee for basic consultations will discourage low income families from seeking care.",Negative,concern,healthcare,oppose_current_plan,0.91
+CLM-SAMPLE-017,"The online appointment portal often fails after entering all details and wastes patients' time.",Negative,frustration,healthcare,request_service_improvement,0.89
+CLM-SAMPLE-018,"Reducing mobile clinic visits from weekly to monthly will leave many elderly residents unsupported.",Negative,fear,healthcare,raise_risk,0.92
+CLM-SAMPLE-019,"The public notice says the health camp starts at 9 a.m. and registration closes at noon.",Neutral,none,healthcare,no_recommendation,0.97
+CLM-SAMPLE-020,"Please clarify whether the new clinic policy applies to follow up visits as well as first appointments.",Neutral,confusion,healthcare,request_information,0.82
+CLM-SAMPLE-021,"The new school meal menu is healthier, but the portions for older students are too small.",Mixed,concern,education,modify_plan,0.9
+CLM-SAMPLE-022,"Teacher training on digital lessons is welcome, though schools without reliable internet will be left behind.",Mixed,concern,education,modify_plan,0.88
+CLM-SAMPLE-023,"The scholarship application is useful, but the income certificate requirement is difficult for informal workers.",Mixed,frustration,education,modify_plan,0.87
+CLM-SAMPLE-024,"I appreciate the free textbook scheme, but books arrived after the term had already started.",Mixed,disappointment,education,request_service_improvement,0.91
+CLM-SAMPLE-025,"The new science labs are excellent, but rural schools also need basic repairs and safe toilets.",Mixed,concern,education,modify_plan,0.89
+CLM-SAMPLE-026,"The after school tutoring proposal is good, although transport home must be arranged for girls' safety.",Mixed,concern,education,raise_risk,0.86
+CLM-SAMPLE-027,"The parent portal is helpful when it works, but many parents cannot reset passwords without visiting the school.",Mixed,frustration,education,request_service_improvement,0.85
+CLM-SAMPLE-028,"The plan to hire more special educators is positive, but the timeline should be published clearly.",Mixed,hope,education,request_information,0.84
+CLM-SAMPLE-029,"I support the library upgrade because students need quiet study spaces and updated reference books.",Positive,approval,education,support_current_plan,0.95
+CLM-SAMPLE-030,"The free bus pass for students has improved attendance and should be kept.",Positive,gratitude,education,support_current_plan,0.94
+CLM-SAMPLE-031,"Adding vocational courses in government schools will help students who want practical skills.",Positive,hope,education,support_current_plan,0.91
+CLM-SAMPLE-032,"The proposed counseling program in colleges is a welcome response to student stress.",Positive,approval,education,support_current_plan,0.9
+CLM-SAMPLE-033,"Publishing school inspection reports will make the education department more accountable.",Positive,trust,education,modify_plan,0.87
+CLM-SAMPLE-034,"The midday meal kitchen has improved hygiene since the new monitoring system started.",Positive,trust,education,no_recommendation,0.92
+CLM-SAMPLE-035,"Providing tablets to teachers can improve lessons if maintenance support is included.",Positive,hope,education,modify_plan,0.83
+CLM-SAMPLE-036,"The adult literacy classes are valuable and should be expanded to weekend batches.",Positive,gratitude,education,request_service_improvement,0.93
+CLM-SAMPLE-037,"School buildings should not be closed before nearby replacement classrooms are ready.",Negative,concern,education,raise_risk,0.9
+CLM-SAMPLE-038,"The fee reimbursement process takes months and families cannot plan around such delays.",Negative,frustration,education,request_service_improvement,0.92
+CLM-SAMPLE-039,"There is no explanation for why some eligible students were excluded from the scholarship list.",Negative,disappointment,education,request_information,0.88
+CLM-SAMPLE-040,"The proposed increase in exam fees is unfair for students from low income households.",Negative,anger,education,oppose_current_plan,0.91
+CLM-SAMPLE-041,"The bus route extension is exactly what the new housing colony needs for access to jobs.",Positive,approval,transport,support_current_plan,0.93
+CLM-SAMPLE-042,"I welcome the plan for safer pedestrian crossings near schools and markets.",Positive,approval,transport,support_current_plan,0.96
+CLM-SAMPLE-043,"The metro feeder service has made daily travel faster for many office workers.",Positive,gratitude,transport,no_recommendation,0.9
+CLM-SAMPLE-044,"Real time arrival displays at bus stops would make public transport easier to use.",Positive,hope,transport,request_service_improvement,0.86
+CLM-SAMPLE-045,"The discounted monthly pass is a good step for regular passengers and students.",Positive,approval,transport,support_current_plan,0.92
+CLM-SAMPLE-046,"The new cycle lane is useful, but parked vehicles block it during peak hours.",Mixed,frustration,transport,request_service_improvement,0.9
+CLM-SAMPLE-047,"The proposed express bus is helpful, but it should not skip the hospital stop.",Mixed,concern,transport,modify_plan,0.88
+CLM-SAMPLE-048,"Road resurfacing improved the main street, though side lanes remain unsafe after rain.",Mixed,concern,transport,request_service_improvement,0.87
+CLM-SAMPLE-049,"The rail station renovation looks promising, but access for wheelchair users is still unclear.",Mixed,concern,transport,request_information,0.86
+CLM-SAMPLE-050,"The parking policy may reduce congestion, but the charges are too high for small shop workers.",Mixed,skepticism,transport,modify_plan,0.84
+CLM-SAMPLE-051,"The transport plan mentions electric buses but does not state the proposed route numbers.",Neutral,none,transport,request_information,0.88
+CLM-SAMPLE-052,"The consultation notice lists three road junctions for signal timing review.",Neutral,none,transport,no_recommendation,0.97
+CLM-SAMPLE-053,"Please confirm whether the night bus trial will run on Sundays.",Neutral,confusion,transport,request_information,0.84
+CLM-SAMPLE-054,"The proposed depot location is identified as the old market yard in the planning document.",Neutral,none,transport,no_recommendation,0.96
+CLM-SAMPLE-055,"The current buses are overcrowded and the timetable is ignored during rush hour.",Negative,frustration,transport,request_service_improvement,0.94
+CLM-SAMPLE-056,"Removing the only bus stop near the clinic would put elderly passengers at risk.",Negative,fear,transport,raise_risk,0.93
+CLM-SAMPLE-057,"The road widening plan will destroy footpaths and make walking less safe.",Negative,concern,transport,oppose_current_plan,0.9
+CLM-SAMPLE-058,"Traffic police enforcement near the school is inconsistent and dangerous parking continues every morning.",Negative,anger,transport,request_service_improvement,0.89
+CLM-SAMPLE-059,"Fare increases should not be approved until service reliability has improved.",Negative,skepticism,transport,oppose_current_plan,0.87
+CLM-SAMPLE-060,"The online pass renewal system rejects valid documents without explaining the error.",Negative,frustration,transport,request_service_improvement,0.91
+CLM-SAMPLE-061,"The sanitation workers in our ward have improved drain cleaning before heavy rain.",Positive,gratitude,public_services,support_current_plan,0.93
+CLM-SAMPLE-062,"The new single window service center is convenient for residents who need certificates.",Positive,approval,public_services,support_current_plan,0.92
+CLM-SAMPLE-063,"SMS updates for water supply repairs have reduced confusion in our neighborhood.",Positive,trust,public_services,no_recommendation,0.89
+CLM-SAMPLE-064,"Extending library hours at the civic center would be a useful public service improvement.",Positive,hope,public_services,request_service_improvement,0.88
+CLM-SAMPLE-065,"The grievance tracking number makes it easier to follow up on municipal complaints.",Positive,trust,public_services,support_current_plan,0.9
+CLM-SAMPLE-066,"Garbage collection is more regular now, but bulk waste pickup still has no clear schedule.",Mixed,concern,public_services,request_information,0.87
+CLM-SAMPLE-067,"The water tanker service helps during shortages, but some streets are skipped without notice.",Mixed,frustration,public_services,request_service_improvement,0.9
+CLM-SAMPLE-068,"The online birth certificate process is faster, but the payment receipt is not always generated.",Mixed,frustration,public_services,request_service_improvement,0.86
+CLM-SAMPLE-069,"Street lighting has improved on main roads, but inner lanes remain dark and unsafe.",Mixed,concern,public_services,request_service_improvement,0.91
+CLM-SAMPLE-070,"The ward office staff are polite, though the queue system needs better management.",Mixed,approval,public_services,request_service_improvement,0.84
+CLM-SAMPLE-071,"The draft service charter lists a seven day target for issuing income certificates.",Neutral,none,public_services,no_recommendation,0.96
+CLM-SAMPLE-072,"Please provide the ward wise schedule for water line maintenance.",Neutral,none,public_services,request_information,0.89
+CLM-SAMPLE-073,"The public notice says property tax counters will be open on Saturday.",Neutral,none,public_services,no_recommendation,0.98
+CLM-SAMPLE-074,"It is not clear whether renters can use the complaint portal or only property owners.",Neutral,confusion,public_services,request_information,0.83
+CLM-SAMPLE-075,"The drain repair request has been pending for months and sewage is entering the lane.",Negative,anger,public_services,request_service_improvement,0.95
+CLM-SAMPLE-076,"Frequent power cuts are affecting small shops and the department gives no advance notice.",Negative,frustration,public_services,request_service_improvement,0.92
+CLM-SAMPLE-077,"The proposed closure of the local service counter will hurt residents without internet access.",Negative,concern,public_services,oppose_current_plan,0.91
+CLM-SAMPLE-078,"The garbage transfer point near homes is causing smell and should be relocated.",Negative,disappointment,public_services,modify_plan,0.89
+CLM-SAMPLE-079,"Complaint calls are closed as resolved even when no worker has visited the site.",Negative,frustration,public_services,request_service_improvement,0.93
+CLM-SAMPLE-080,"The lack of public toilets near the market is a health and dignity issue.",Negative,concern,public_services,request_service_improvement,0.9
+CLM-SAMPLE-081,"The pension scheme payment has been regular this year and has helped older residents manage expenses.",Positive,gratitude,government_schemes,support_current_plan,0.94
+CLM-SAMPLE-082,"The housing subsidy portal is easier to use after the latest update.",Positive,approval,government_schemes,no_recommendation,0.88
+CLM-SAMPLE-083,"Doorstep enrollment for welfare schemes is a welcome step for people with disabilities.",Positive,approval,government_schemes,support_current_plan,0.95
+CLM-SAMPLE-084,"The crop insurance awareness camp explained the process clearly to farmers.",Positive,trust,government_schemes,no_recommendation,0.91
+CLM-SAMPLE-085,"The skill training stipend should continue because it helps unemployed youth attend classes.",Positive,hope,government_schemes,support_current_plan,0.92
+CLM-SAMPLE-086,"The food subsidy is helpful, but ration shops need better stock information.",Mixed,concern,government_schemes,request_service_improvement,0.89
+CLM-SAMPLE-087,"The housing scheme is important, but the beneficiary list should be published with clear appeal rules.",Mixed,skepticism,government_schemes,modify_plan,0.87
+CLM-SAMPLE-088,"The farmer grant is appreciated, though delayed payments make it hard to buy seeds on time.",Mixed,frustration,government_schemes,request_service_improvement,0.9
+CLM-SAMPLE-089,"The job card renewal camp was useful, but many women could not attend during working hours.",Mixed,concern,government_schemes,modify_plan,0.86
+CLM-SAMPLE-090,"The startup subsidy may encourage local business, but the eligibility rules are too vague.",Mixed,confusion,government_schemes,request_information,0.84
+CLM-SAMPLE-091,"The scheme guidelines mention annual income limits and required identity documents.",Neutral,none,government_schemes,no_recommendation,0.97
+CLM-SAMPLE-092,"Please state the deadline for submitting applications under the new housing grant.",Neutral,none,government_schemes,request_information,0.9
+CLM-SAMPLE-093,"The consultation paper lists district offices where applicants can submit forms.",Neutral,none,government_schemes,no_recommendation,0.96
+CLM-SAMPLE-094,"I need clarification on whether existing beneficiaries must reapply this year.",Neutral,confusion,government_schemes,request_information,0.85
+CLM-SAMPLE-095,"The pension approval process is too slow and applicants receive no reason for rejection.",Negative,frustration,government_schemes,request_service_improvement,0.94
+CLM-SAMPLE-096,"The proposed reduction in food grain entitlement will harm families already facing high prices.",Negative,fear,government_schemes,oppose_current_plan,0.93
+CLM-SAMPLE-097,"The scholarship scheme excludes children whose parents work informally and cannot provide salary slips.",Negative,concern,government_schemes,modify_plan,0.9
+CLM-SAMPLE-098,"Middlemen are charging people to complete forms that should be free.",Negative,anger,government_schemes,raise_risk,0.92
+CLM-SAMPLE-099,"The unemployment allowance helpline rarely connects and gives no ticket number when it fails.",Negative,frustration,government_schemes,request_service_improvement,0.91
+CLM-SAMPLE-100,"The scheme dashboard shows approved numbers but not how many applications are still pending.",Negative,skepticism,government_schemes,request_information,0.88

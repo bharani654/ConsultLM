@@ -1,5 +1,12 @@
-# Placeholder Python project configuration for future backend and AI phases.
-# Dependencies and build settings should be added only when implementation begins.
+# Python project configuration for backend and AI phases.
+
+[project]
+name = "consultlm"
+version = "0.0.0"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.0",
+]
 
 [tool.ruff]
 line-length = 100

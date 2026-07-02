@@ -12,4 +12,10 @@ Planned sequence:
 6. Evaluation and error analysis.
 7. Local inference integration through a stable application interface.
 
-No tokenizer, transformer, training, or inference code should be added during Phase 2.
+Phase 9 defines the first small transformer-based architecture in [Model Architecture](model-architecture.md).
+
+Phase 10 implements that architecture only in [Model Implementation](model-implementation.md). Training, inference, API, frontend, database, and deployment code remain out of scope.
+
+Phase 11 defines the training pipeline in [Training Pipeline Design](training-pipeline-design.md). It does not implement training, inference, API, frontend, database, or deployment code.
+
+Phase 12 implements the local PyTorch training pipeline in [Training Implementation](training-implementation.md). Inference, API, frontend, database, and deployment code remain out of scope.

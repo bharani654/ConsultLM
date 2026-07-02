@@ -279,3 +279,31 @@ label_source: reviewed_human
 split: train
 created_at: 2026-07-01T00:00:00Z
 ```
+
+## Phase 4 Sample Dataset
+
+Phase 4 introduces a compact sample dataset for consultation comment collection only:
+
+```text
+ai/data/raw/consultation_comments_sample_100.csv
+```
+
+This sample contains 100 realistic consultation comments using the requested Phase 4 columns:
+
+```text
+id,comment,sentiment,emotion,topic,recommendation,confidence_score
+```
+
+The compact columns map to the broader canonical dataset design as follows:
+
+| Phase 4 column | Canonical equivalent |
+| --- | --- |
+| `id` | `record_id` |
+| `comment` | `comment_text` |
+| `sentiment` | `sentiment_label` |
+| `emotion` | `emotion_primary` |
+| `topic` | `consultation_domain` or `topic_primary`, depending on future normalization |
+| `recommendation` | `recommendation_label` |
+| `confidence_score` | `sentiment_confidence` |
+
+The sample covers healthcare, education, transport, public services, and government schemes, and includes Positive, Negative, Neutral, and Mixed sentiment examples. It is not a canonical training dataset yet and should be normalized against the full schema before any future model development.

@@ -10,3 +10,21 @@ Recommended metrics:
 - Support count per label to detect class imbalance.
 
 Evaluation should also include manually reviewed examples of incorrect predictions so dataset quality and model limitations are visible.
+
+Phase 9 extends this plan for the first multi-task transformer architecture. Each output head should be evaluated separately:
+
+- Sentiment metrics.
+- Emotion metrics.
+- Topic metrics.
+
+Recommended head-level metrics:
+
+- Accuracy.
+- Macro precision.
+- Macro recall.
+- Macro F1.
+- Per-class precision, recall, and F1.
+- Confusion matrix.
+- Support count per class.
+
+An optional strict metric can measure exact-match accuracy across sentiment, emotion, and topic predictions together.
