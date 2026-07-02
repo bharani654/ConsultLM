@@ -1,0 +1,50 @@
+# ConsultLM repository ignore rules.
+# These patterns keep local build output, secrets, caches, and large generated artifacts out of Git.
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node dependencies and frontend build output
+node_modules/
+dist/
+build/
+.vite/
+.next/
+coverage/
+
+# Local notebooks and notebook checkpoints
+.ipynb_checkpoints/
+
+# Local AI artifacts
+ai/data/raw/*
+ai/data/interim/*
+ai/data/processed/*
+ai/data/external/*
+ai/models/*
+ai/experiments/*
+!ai/data/raw/README.md
+!ai/data/interim/README.md
+!ai/data/processed/README.md
+!ai/data/external/README.md
+!ai/models/README.md
+!ai/experiments/README.md
+
+# Logs and operating system files
+*.log
+Thumbs.db
+.DS_Store
+
+# Supabase local runtime state
+supabase/.branches/
+supabase/.temp/

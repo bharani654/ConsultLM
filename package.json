@@ -1,0 +1,11 @@
+{
+  "name": "consultlm",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Repository scaffold for the ConsultLM offline consultation sentiment analysis project.",
+  "scripts": {},
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
