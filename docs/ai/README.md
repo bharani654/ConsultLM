@@ -24,6 +24,10 @@ Phase 11 defines the training pipeline design only. It does not add training cod
 
 Phase 12 implements only the local PyTorch training pipeline. It does not add inference API, FastAPI, React, Supabase, or deployment code.
 
+Phase 13 implements only local command-line inference. It does not add FastAPI, React, Supabase, deployment, or serving integration code.
+
+Phase 14 evaluates the current trained checkpoint and documents an accuracy improvement plan. It does not add FastAPI, React, Supabase, deployment, or serving code.
+
 Dataset documentation:
 
 - [Dataset Design](dataset-design.md)
@@ -39,5 +43,7 @@ Dataset documentation:
 - [Model Implementation](model-implementation.md)
 - [Training Pipeline Design](training-pipeline-design.md)
 - [Training Implementation](training-implementation.md)
+- [Inference Implementation](inference-implementation.md)
+- [Evaluation Analysis](evaluation-analysis.md)
 - [Split Strategy](dataset-split-strategy.md)
 - [Public Dataset References](public-datasets.md)

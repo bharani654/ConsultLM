@@ -11,3 +11,5 @@ Phase 8 adds a tokenizer and vocabulary generation module only. It does not add 
 Phase 10 adds the PyTorch model architecture only. It does not add training, inference, API, frontend, deployment, or database integration code.
 
 Phase 12 adds the local PyTorch training pipeline only. It does not add inference, API, frontend, deployment, or database integration code.
+
+Phase 13 adds local command-line inference only. It does not add API, frontend, deployment, or database integration code.

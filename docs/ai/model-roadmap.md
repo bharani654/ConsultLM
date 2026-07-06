@@ -19,3 +19,7 @@ Phase 10 implements that architecture only in [Model Implementation](model-imple
 Phase 11 defines the training pipeline in [Training Pipeline Design](training-pipeline-design.md). It does not implement training, inference, API, frontend, database, or deployment code.
 
 Phase 12 implements the local PyTorch training pipeline in [Training Implementation](training-implementation.md). Inference, API, frontend, database, and deployment code remain out of scope.
+
+Phase 13 implements local command-line inference in [Inference Implementation](inference-implementation.md). API, frontend, database, and deployment code remain out of scope.
+
+Phase 14 analyzes current model accuracy and improvement priorities in [Evaluation Analysis](evaluation-analysis.md). API, frontend, database, serving, and deployment code remain out of scope.

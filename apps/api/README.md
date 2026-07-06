@@ -1,5 +1,10 @@
 # API App
 
-This folder is reserved for the future FastAPI backend.
+This folder contains the local FastAPI backend for ConsultLM inference.
 
-No API implementation exists in Phase 2. Future work will add Clean Architecture layers for domain logic, application use cases, infrastructure adapters, and HTTP interfaces.
+Phase 15 adds:
+
+- `GET /health`
+- `POST /predict`
+
+The API calls the existing local ConsultLM inference code. It does not add React, Supabase, or deployment code.

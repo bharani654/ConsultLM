@@ -1,0 +1,2 @@
+"""ConsultLM FastAPI application package."""
+

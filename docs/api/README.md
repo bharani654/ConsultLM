@@ -1,5 +1,7 @@
 # API Documentation
 
-This folder is reserved for backend API design documentation.
+This folder documents backend API design and local API behavior.
 
-No FastAPI implementation exists in Phase 2.
+Phase 15 adds the local FastAPI inference backend:
+
+- [FastAPI Inference API](fastapi-inference.md)

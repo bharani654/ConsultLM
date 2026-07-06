@@ -28,3 +28,5 @@ Recommended head-level metrics:
 - Support count per class.
 
 An optional strict metric can measure exact-match accuracy across sentiment, emotion, and topic predictions together.
+
+Phase 14 evaluates the current checkpoint in [Evaluation Analysis](evaluation-analysis.md). The current training run records aggregate accuracy only, so the next evaluation implementation should add per-class metrics, confusion matrices, and per-row validation predictions.
