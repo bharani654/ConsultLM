@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 from pathlib import Path
 from typing import Any
@@ -13,6 +14,9 @@ from pydantic import BaseModel, Field, field_validator
 from apps.api.app.auth import AuthenticatedUser, get_current_user
 from apps.api.app.config import parse_cors_origins
 from apps.api.app.persistence import fetch_consultation_history, save_consultation_analysis
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 app = FastAPI(
@@ -134,8 +138,10 @@ def predict_comment(
     try:
         prediction = run_local_prediction(request.comment)
     except FileNotFoundError as exc:
+        LOGGER.exception("Prediction checkpoint is unavailable: %s", exc)
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except Exception as exc:
+        LOGGER.exception("Prediction failed with unexpected error: %s", exc)
         raise HTTPException(status_code=500, detail="Prediction failed") from exc
 
     confidence_scores = prediction.get("confidence_scores")

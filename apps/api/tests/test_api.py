@@ -292,6 +292,36 @@ class ConsultLMApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.json()["stored"])
 
+    def test_predict_logs_unexpected_prediction_error(self) -> None:
+        from fastapi.testclient import TestClient
+
+        from apps.api.app.auth import AuthenticatedUser, get_current_user
+        from apps.api.app import main
+
+        def fake_prediction(comment: str) -> dict[str, object]:
+            raise RuntimeError("numpy import exploded")
+
+        def fake_user() -> AuthenticatedUser:
+            return AuthenticatedUser(id="00000000-0000-0000-0000-000000000001", email="user@example.com")
+
+        original_predict = main.run_local_prediction
+        main.run_local_prediction = fake_prediction
+        main.app.dependency_overrides[get_current_user] = fake_user
+        try:
+            with patch.object(main.LOGGER, "exception") as log_exception:
+                response = TestClient(main.app).post(
+                    "/predict",
+                    json={"comment": "The clinic service is reliable."},
+                )
+        finally:
+            main.run_local_prediction = original_predict
+            main.app.dependency_overrides.clear()
+
+        self.assertEqual(response.status_code, 500)
+        self.assertEqual(response.json()["detail"], "Prediction failed")
+        log_exception.assert_called_once()
+        self.assertIn("Prediction failed with unexpected error", log_exception.call_args.args[0])
+
 
 if __name__ == "__main__":
     unittest.main()
