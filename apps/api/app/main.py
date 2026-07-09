@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import traceback
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,13 @@ from apps.api.app.persistence import fetch_consultation_history, save_consultati
 
 
 LOGGER = logging.getLogger(__name__)
+
+
+def print_exception_details(exc: Exception) -> None:
+    print(f"Prediction exception type: {type(exc).__name__}", flush=True)
+    print(f"Prediction exception message: {exc}", flush=True)
+    print("Prediction exception traceback:", flush=True)
+    print("".join(traceback.format_exception(type(exc), exc, exc.__traceback__)), flush=True)
 
 
 app = FastAPI(
@@ -138,6 +146,7 @@ def predict_comment(
     try:
         prediction = run_local_prediction(request.comment)
     except FileNotFoundError as exc:
+        print_exception_details(exc)
         LOGGER.exception("Prediction checkpoint is unavailable: %s", exc)
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except Exception as exc:

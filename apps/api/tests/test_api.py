@@ -322,6 +322,37 @@ class ConsultLMApiTests(unittest.TestCase):
         log_exception.assert_called_once()
         self.assertIn("Prediction failed with unexpected error", log_exception.call_args.args[0])
 
+    def test_predict_503_prints_checkpoint_exception_details(self) -> None:
+        from fastapi.testclient import TestClient
+
+        from apps.api.app.auth import AuthenticatedUser, get_current_user
+        from apps.api.app import main
+
+        def fake_prediction(comment: str) -> dict[str, object]:
+            raise FileNotFoundError("missing checkpoint")
+
+        def fake_user() -> AuthenticatedUser:
+            return AuthenticatedUser(id="00000000-0000-0000-0000-000000000001", email="user@example.com")
+
+        original_predict = main.run_local_prediction
+        main.run_local_prediction = fake_prediction
+        main.app.dependency_overrides[get_current_user] = fake_user
+        try:
+            with patch("builtins.print") as print_call:
+                response = TestClient(main.app).post(
+                    "/predict",
+                    json={"comment": "The clinic service is reliable."},
+                )
+        finally:
+            main.run_local_prediction = original_predict
+            main.app.dependency_overrides.clear()
+
+        self.assertEqual(response.status_code, 503)
+        printed_text = "\n".join(str(call.args[0]) for call in print_call.call_args_list)
+        self.assertIn("Prediction exception type: FileNotFoundError", printed_text)
+        self.assertIn("Prediction exception message: missing checkpoint", printed_text)
+        self.assertIn("Prediction exception traceback:", printed_text)
+
 
 if __name__ == "__main__":
     unittest.main()
