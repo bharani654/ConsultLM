@@ -10,6 +10,12 @@ Railway config:
 railway.json
 ```
 
+Railway build file:
+
+```text
+Dockerfile
+```
+
 Python dependencies:
 
 ```text
@@ -27,6 +33,8 @@ The start module reads Railway's `PORT` variable and serves:
 ```text
 apps.api.app.main:app
 ```
+
+The Dockerfile uses `python:3.10-slim`, sets `WORKDIR /app`, installs `requirements.txt`, copies the full repository, sets `PYTHONPATH=ai/src`, exposes port `8000`, and starts the FastAPI backend with the command above.
 
 ## Environment Variables
 

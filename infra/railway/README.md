@@ -8,6 +8,12 @@ The active Railway config lives at:
 railway.json
 ```
 
+Railway is forced to build the backend with:
+
+```text
+Dockerfile
+```
+
 Python dependencies are listed in:
 
 ```text

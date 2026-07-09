@@ -19,6 +19,12 @@ The backend Railway config is:
 railway.json
 ```
 
+The backend Docker build is:
+
+```text
+Dockerfile
+```
+
 The backend start command is:
 
 ```text
