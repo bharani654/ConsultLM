@@ -1,0 +1,5 @@
+actual\predicted,Positive,Negative,Neutral,Mixed
+Positive,9,0,0,0
+Negative,0,11,0,1
+Neutral,0,0,9,0
+Mixed,0,1,0,11

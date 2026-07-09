@@ -7,6 +7,9 @@ import sys
 from pathlib import Path
 
 
+CHECKPOINT_PATH = Path("ai/experiments/phase12_training/local-training-run/model_checkpoint.pt")
+
+
 def configure_import_paths() -> None:
     repo_root = Path(__file__).resolve().parents[3]
     ai_src = repo_root / "ai" / "src"
@@ -16,8 +19,16 @@ def configure_import_paths() -> None:
             sys.path.insert(0, text)
 
 
+def print_startup_debug() -> None:
+    absolute_checkpoint_path = (Path.cwd() / CHECKPOINT_PATH).resolve()
+    print(f"Startup debug: current working directory={Path.cwd()}", flush=True)
+    print(f"Startup debug: checkpoint exists={absolute_checkpoint_path.exists()}", flush=True)
+    print(f"Startup debug: absolute checkpoint path={absolute_checkpoint_path}", flush=True)
+
+
 def main() -> None:
     configure_import_paths()
+    print_startup_debug()
 
     import uvicorn
 

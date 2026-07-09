@@ -1,0 +1,6 @@
+label,precision,recall,f1,support
+healthcare,0.8571428571428571,1.0,0.923076923076923,12
+education,1.0,1.0,1.0,9
+transport,1.0,1.0,1.0,8
+public_services,1.0,0.75,0.8571428571428571,4
+government_schemes,1.0,0.8888888888888888,0.9411764705882353,9

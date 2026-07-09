@@ -1,0 +1,15 @@
+actual\predicted,none,approval,gratitude,hope,trust,concern,frustration,anger,disappointment,fear,confusion,skepticism,sadness,urgency
+none,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+approval,0,3,0,0,0,0,0,0,0,0,0,0,0,0
+gratitude,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+hope,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+trust,0,0,0,0,3,0,0,0,0,1,0,0,0,0
+concern,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+frustration,0,0,0,0,0,0,2,0,0,0,0,0,0,0
+anger,0,0,0,0,0,0,0,1,0,1,0,0,0,0
+disappointment,0,0,0,0,0,1,2,0,3,0,0,0,0,0
+fear,0,0,0,0,0,0,0,0,0,2,0,0,0,0
+confusion,0,0,0,0,0,0,0,0,0,0,3,0,0,0
+skepticism,0,0,0,0,0,1,0,0,0,0,0,3,1,0
+sadness,0,0,0,0,0,0,0,0,0,1,2,0,2,0
+urgency,0,0,0,0,0,0,0,0,0,0,0,0,0,3
