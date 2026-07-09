@@ -8,3 +8,28 @@ Phase 15 adds:
 - `POST /predict`
 
 The API calls the existing local ConsultLM inference code. It does not add React, Supabase, or deployment code.
+
+Phase 18 adds optional Supabase persistence for prediction results using:
+
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+
+If Supabase is not configured, local prediction still works and `stored` is returned as `false`.
+
+Phase 20 adds:
+
+- `GET /history`
+
+The history endpoint reads recent rows from `consultation_analysis` when Supabase is configured. If Supabase is missing, it returns an empty history with `configured: false`.
+
+Phase 21 adds Supabase Auth protection:
+
+- `GET /me`
+- `POST /predict` requires `Authorization: Bearer <access_token>`
+- `GET /history` requires `Authorization: Bearer <access_token>`
+
+The API validates Supabase email/password sessions with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` by calling Supabase `auth.get_user(access_token)`. `SUPABASE_JWT_SECRET` is not required for normal authentication.
+
+`SUPABASE_URL` must match the frontend `VITE_SUPABASE_URL`. Prediction history is saved with the authenticated Supabase `user_id`, and `/history` only returns rows for that user.
+
+History uses `SUPABASE_SCHEMA` and `SUPABASE_CONSULTATION_ANALYSIS_TABLE`, defaulting to `public.consultation_analysis`.

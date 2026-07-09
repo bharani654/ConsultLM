@@ -13,11 +13,17 @@ class ConsultLMTrainingTests(unittest.TestCase):
         from consultlm_ai.training import load_sample_dataset, split_records
 
         records = load_sample_dataset(Path("ai/data/raw/consultation_comments_sample_100.csv"))
-        train_records, validation_records = split_records(records, validation_ratio=0.2, seed=42)
+        train_records, validation_records, test_records = split_records(
+            records,
+            validation_ratio=0.15,
+            test_ratio=0.15,
+            seed=42,
+        )
 
         self.assertEqual(len(records), 100)
-        self.assertEqual(len(train_records), 80)
-        self.assertEqual(len(validation_records), 20)
+        self.assertEqual(len(train_records), 70)
+        self.assertEqual(len(validation_records), 15)
+        self.assertEqual(len(test_records), 15)
 
     def test_dataset_item_contains_model_inputs_and_labels(self) -> None:
         from consultlm_ai.tokenizer import ConsultLMTokenizer
@@ -60,9 +66,12 @@ class ConsultLMTrainingTests(unittest.TestCase):
 
             self.assertTrue((run_dir / "model_checkpoint.pt").exists())
             self.assertTrue((run_dir / "training_metrics.json").exists())
+            self.assertTrue((run_dir / "evaluation_summary.json").exists())
+            self.assertTrue((run_dir / "validation_confusion_matrix_sentiment.csv").exists())
+            self.assertTrue((run_dir / "test_classification_report_topic.csv").exists())
             self.assertEqual(metrics["run_id"], "unit-test-run")
+            self.assertIn("test", metrics)
 
 
 if __name__ == "__main__":
     unittest.main()
-
