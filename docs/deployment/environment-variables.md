@@ -12,6 +12,14 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 FRONTEND_ORIGINS=https://your-vercel-app.vercel.app
 ```
 
+Use a comma-separated list for multiple frontend domains:
+
+```text
+FRONTEND_ORIGINS=https://your-vercel-app.vercel.app,https://www.your-domain.com
+```
+
+For a temporary open CORS deployment, `FRONTEND_ORIGINS=*` is accepted. Prefer explicit origins for production.
+
 Optional:
 
 ```text

@@ -46,6 +46,8 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 FRONTEND_ORIGINS=https://your-vercel-app.vercel.app
 ```
 
+For multiple allowed frontends, use comma-separated origins. `FRONTEND_ORIGINS=*` is accepted for temporary troubleshooting, but explicit Vercel origins are safer for production.
+
 Optional:
 
 ```text

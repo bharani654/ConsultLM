@@ -1,8 +1,26 @@
 import importlib.util
+import os
 import unittest
+from unittest.mock import patch
 
 
 FASTAPI_AVAILABLE = importlib.util.find_spec("fastapi") is not None
+
+
+class CorsOriginParsingTests(unittest.TestCase):
+    def test_parse_cors_origins_accepts_wildcard(self) -> None:
+        from apps.api.app.config import parse_cors_origins
+
+        self.assertEqual(parse_cors_origins("*"), ["*"])
+        self.assertEqual(parse_cors_origins(" https://app.example.com , * "), ["*"])
+
+    def test_parse_cors_origins_accepts_comma_separated_origins(self) -> None:
+        from apps.api.app.config import parse_cors_origins
+
+        self.assertEqual(
+            parse_cors_origins("https://one.example.com, https://two.example.com/"),
+            ["https://one.example.com", "https://two.example.com"],
+        )
 
 
 @unittest.skipUnless(FASTAPI_AVAILABLE, "FastAPI is not installed in this environment")
@@ -90,6 +108,39 @@ class ConsultLMApiTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.headers["access-control-allow-origin"], "http://127.0.0.1:5173")
+
+    def test_cors_wildcard_preflight_returns_200(self) -> None:
+        from fastapi import FastAPI
+        from fastapi.middleware.cors import CORSMiddleware
+        from fastapi.testclient import TestClient
+
+        from apps.api.app.config import parse_cors_origins
+
+        with patch.dict(os.environ, {"FRONTEND_ORIGINS": "*"}, clear=False):
+            test_app = FastAPI()
+            test_app.add_middleware(
+                CORSMiddleware,
+                allow_origins=parse_cors_origins(os.getenv("FRONTEND_ORIGINS")),
+                allow_credentials=False,
+                allow_methods=["*"],
+                allow_headers=["*"],
+            )
+
+            @test_app.post("/predict")
+            def predict() -> dict[str, bool]:
+                return {"ok": True}
+
+            response = TestClient(test_app).options(
+                "/predict",
+                headers={
+                    "Origin": "https://consultlm.vercel.app",
+                    "Access-Control-Request-Method": "POST",
+                    "Access-Control-Request-Headers": "authorization,content-type",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["access-control-allow-origin"], "*")
 
     def test_history_endpoint_returns_records(self) -> None:
         from fastapi.testclient import TestClient
