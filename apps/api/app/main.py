@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,24 @@ from apps.api.app.auth import AuthenticatedUser, get_current_user
 from apps.api.app.persistence import fetch_consultation_history, save_consultation_analysis
 
 
+DEFAULT_CORS_ORIGINS = (
+    "http://127.0.0.1:5173",
+    "http://localhost:5173",
+)
+
+
+def parse_cors_origins(value: str | None) -> list[str]:
+    if not value:
+        return list(DEFAULT_CORS_ORIGINS)
+
+    origins = list(DEFAULT_CORS_ORIGINS)
+    for origin in value.split(","):
+        normalized = origin.strip().rstrip("/")
+        if normalized and normalized not in origins:
+            origins.append(normalized)
+    return origins
+
+
 app = FastAPI(
     title="ConsultLM API",
     version="0.1.0",
@@ -21,7 +40,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_origins=parse_cors_origins(os.getenv("FRONTEND_ORIGINS")),
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type", "Authorization"],

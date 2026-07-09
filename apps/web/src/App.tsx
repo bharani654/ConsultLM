@@ -26,7 +26,10 @@ type HistoryResponse = {
   error?: string | null;
 };
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000").replace(
+  /\/$/,
+  ""
+);
 
 const exampleComment =
   "The clinic appointment system is helpful, but evening slots are still too limited for working families.";

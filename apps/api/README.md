@@ -33,3 +33,23 @@ The API validates Supabase email/password sessions with `SUPABASE_URL` and `SUPA
 `SUPABASE_URL` must match the frontend `VITE_SUPABASE_URL`. Prediction history is saved with the authenticated Supabase `user_id`, and `/history` only returns rows for that user.
 
 History uses `SUPABASE_SCHEMA` and `SUPABASE_CONSULTATION_ANALYSIS_TABLE`, defaulting to `public.consultation_analysis`.
+
+## Railway Deployment
+
+Railway start command:
+
+```text
+python -m apps.api.app.serve
+```
+
+The server reads Railway's `PORT` variable and falls back to `API_PORT` for local use.
+
+Required Railway variables:
+
+```text
+SUPABASE_URL
+SUPABASE_SERVICE_ROLE_KEY
+FRONTEND_ORIGINS
+```
+
+Set `FRONTEND_ORIGINS` to the Vercel frontend URL so browser requests can pass CORS.

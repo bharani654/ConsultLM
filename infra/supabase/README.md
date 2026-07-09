@@ -10,7 +10,6 @@ Phase 21 adds Supabase Auth integration for local development:
 
 - frontend: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
 - backend auth: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
-- optional JWT fallback: `SUPABASE_JWT_SECRET`
 - backend database access: `SUPABASE_SERVICE_ROLE_KEY`
 
 The frontend and backend project URLs must match. The service role key and JWT secret must stay on the backend. The frontend should only use the Supabase anon key.

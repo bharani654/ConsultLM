@@ -70,3 +70,24 @@ $env:SUPABASE_SERVICE_ROLE_KEY='your-service-role-key'
 The backend validates the frontend access token with Supabase `auth.get_user(access_token)`. `SUPABASE_JWT_SECRET` is not required for normal authentication.
 
 The frontend does not connect directly to the database. Supabase Auth is used for email/password sessions, and the API stores and reads prediction rows for the authenticated user.
+
+## Vercel Deployment
+
+Use Vercel with:
+
+```text
+Root directory: apps/web
+Framework preset: Vite
+Build command: npm run build
+Output directory: dist
+```
+
+Required Vercel variables:
+
+```text
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+VITE_API_BASE_URL=https://your-railway-service.up.railway.app
+```
+
+`VITE_API_BASE_URL` is read by the React app at build time and should point to the Railway FastAPI backend.

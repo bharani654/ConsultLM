@@ -1,5 +1,26 @@
 # Deployment Documentation
 
-This folder documents future deployment planning.
+ConsultLM deployment targets:
 
-Railway is planned for future deployment, but no deployment configuration exists in Phase 2.
+- Frontend: Vercel.
+- Backend FastAPI: Railway.
+- Auth and database: Supabase.
+
+Deployment docs:
+
+- [Railway Backend](railway-plan.md)
+- [Vercel Frontend](vercel-frontend.md)
+- [Environment Variables](environment-variables.md)
+- [Release Checklist](release-checklist.md)
+
+The backend Railway config is:
+
+```text
+railway.json
+```
+
+The backend start command is:
+
+```text
+python -m apps.api.app.serve
+```
