@@ -48,6 +48,25 @@ class RecommendationEngineTests(unittest.TestCase):
             "Increase doctor availability and improve appointment scheduling",
         )
 
+    def test_healthcare_evening_slots_generates_accessibility_case(self) -> None:
+        result = generate_recommendation(
+            comment="The clinic appointment system is helpful, but evening slots are still too limited for working families.",
+            sentiment="Mixed",
+            emotion="concern",
+            topic="healthcare",
+            confidence_scores={"sentiment": 0.86, "emotion": 0.74, "topic": 0.91},
+        )
+
+        self.assertEqual(result.issue_category, "Healthcare Service Accessibility")
+        self.assertEqual(result.responsible_department, "Health Department")
+        self.assertEqual(result.priority, "High")
+        self.assertEqual(result.severity, "Major")
+        self.assertEqual(result.suggested_action, "Increase evening appointment slots and review staffing")
+        self.assertEqual(
+            result.ai_summary,
+            "Patients appreciate the appointment system but limited evening slots affect working families",
+        )
+
     def test_general_factual_statement_stays_low_priority(self) -> None:
         result = generate_recommendation(
             comment="The Eiffel Tower is the tallest landmark in Paris.",

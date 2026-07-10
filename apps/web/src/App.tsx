@@ -50,6 +50,30 @@ function formatConfidence(value?: number | null) {
   return `${Math.round(value * 100)}%`;
 }
 
+function badgeClass(value: string) {
+  const normalized = value.toLowerCase();
+  if (normalized === "critical") {
+    return "border-red-200 bg-red-50 text-red-800";
+  }
+  if (normalized === "high" || normalized === "major") {
+    return "border-orange-200 bg-orange-50 text-orange-800";
+  }
+  if (normalized === "medium" || normalized === "moderate") {
+    return "border-blue-200 bg-blue-50 text-blue-800";
+  }
+  return "border-green-200 bg-green-50 text-green-800";
+}
+
+function departmentIcon(department: string) {
+  const normalized = department.toLowerCase();
+  if (normalized.includes("health")) return "HD";
+  if (normalized.includes("transport")) return "TD";
+  if (normalized.includes("education")) return "ED";
+  if (normalized.includes("welfare")) return "SW";
+  if (normalized.includes("public")) return "PS";
+  return "GA";
+}
+
 function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
@@ -264,7 +288,7 @@ function App() {
 
           <aside className="flex flex-col gap-4">
             <section className="rounded-md border border-civic-line bg-white p-5 shadow-sm">
-              <h2 className="text-lg font-semibold text-civic-ink">Prediction</h2>
+              <h2 className="text-lg font-semibold text-civic-ink">Decision support result</h2>
               <div className="mt-4">
                 {isLoading && (
                   <div className="rounded-md border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
@@ -468,25 +492,35 @@ function PredictionSummary({ prediction }: { prediction: Prediction }) {
   return (
     <div className="space-y-4">
       <div className="rounded-md border border-civic-line bg-civic-panel p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">Issue category</p>
-        <p className="mt-1 text-xl font-semibold text-civic-ink">{prediction.issue_category}</p>
-        <p className="mt-3 text-sm leading-6 text-civic-muted">{prediction.ai_summary}</p>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">Issue category</p>
+            <p className="mt-1 text-xl font-semibold text-civic-ink">{prediction.issue_category}</p>
+          </div>
+          <span className={`rounded-md border px-2.5 py-1 text-xs font-semibold ${badgeClass(prediction.priority)}`}>
+            {prediction.priority}
+          </span>
+        </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <DecisionField label="Department" value={prediction.responsible_department} />
-        <DecisionField label="Priority" value={prediction.priority} />
-        <DecisionField label="Severity" value={prediction.severity} />
+        <DepartmentField department={prediction.responsible_department} />
+        <BadgeField label="Severity" value={prediction.severity} />
         <DecisionField label="Escalation" value={prediction.escalation_level} />
-        <DecisionField label="Resolution" value={prediction.estimated_resolution_time} />
+        <DecisionField label="Estimated resolution" value={prediction.estimated_resolution_time} />
       </div>
 
-      <div className="rounded-md border border-civic-line bg-white p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">Suggested action</p>
-        <p className="mt-1 text-sm leading-6 text-civic-ink">{prediction.suggested_action}</p>
+      <div className="rounded-md border border-blue-200 bg-blue-50 p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-blue-900">Summary</p>
+        <p className="mt-1 text-sm leading-6 text-blue-950">{prediction.ai_summary}</p>
       </div>
 
-      <details className="rounded-md border border-civic-line bg-white p-4" open>
+      <div className="rounded-md border border-green-200 bg-green-50 p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-green-900">Suggested action</p>
+        <p className="mt-1 text-sm leading-6 text-green-950">{prediction.suggested_action}</p>
+      </div>
+
+      <details className="rounded-md border border-civic-line bg-white p-4">
         <summary className="cursor-pointer text-sm font-semibold text-civic-ink">
           AI analysis details
         </summary>
@@ -518,6 +552,31 @@ function DecisionField({ label, value }: { label: string; value: string }) {
     <div className="rounded-md border border-civic-line bg-white p-3">
       <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">{label}</p>
       <p className="mt-1 text-sm font-semibold text-civic-ink">{value}</p>
+    </div>
+  );
+}
+
+function DepartmentField({ department }: { department: string }) {
+  return (
+    <div className="rounded-md border border-civic-line bg-white p-3">
+      <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">Department</p>
+      <div className="mt-2 flex items-center gap-2">
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-civic-teal text-xs font-bold text-white">
+          {departmentIcon(department)}
+        </span>
+        <p className="text-sm font-semibold text-civic-ink">{department}</p>
+      </div>
+    </div>
+  );
+}
+
+function BadgeField({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-md border border-civic-line bg-white p-3">
+      <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">{label}</p>
+      <span className={`mt-2 inline-flex rounded-md border px-2.5 py-1 text-xs font-semibold ${badgeClass(value)}`}>
+        {value}
+      </span>
     </div>
   );
 }
@@ -566,39 +625,69 @@ function HistoryPanel({
   }
 
   return (
-    <div className="overflow-hidden rounded-md border border-civic-line bg-white shadow-sm">
-      <div className="hidden grid-cols-[minmax(220px,1.4fr)_minmax(150px,0.8fr)_minmax(150px,0.8fr)_minmax(130px,0.7fr)_minmax(130px,0.7fr)_minmax(120px,0.6fr)] gap-4 border-b border-civic-line bg-civic-panel px-4 py-3 text-xs font-semibold uppercase tracking-wide text-civic-muted lg:grid">
-        <span>Comment</span>
-        <span>Issue</span>
-        <span>Department</span>
-        <span>Priority</span>
-        <span>AI details</span>
-        <span>Created</span>
-      </div>
-      <div className="divide-y divide-civic-line">
-        {records.map((record) => (
-          <article
-            key={`${record.created_at}-${record.comment}`}
-            className="grid gap-3 px-4 py-4 lg:grid-cols-[minmax(220px,1.4fr)_minmax(150px,0.8fr)_minmax(150px,0.8fr)_minmax(130px,0.7fr)_minmax(130px,0.7fr)_minmax(120px,0.6fr)] lg:gap-4"
-          >
-            <p className="text-sm leading-6 text-civic-ink">{record.comment}</p>
-            <HistoryText label="Issue" value={record.issue_category} />
-            <HistoryText label="Department" value={record.responsible_department} />
-            <HistoryText label="Priority" value={`${record.priority} / ${record.severity}`} />
-            <HistoryLabel
-              label="AI details"
-              value={`${record.sentiment} / ${record.emotion} / ${record.topic}`}
-              confidence={record.confidence_scores?.topic}
-            />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted lg:hidden">
-                Created
-              </p>
-              <p className="mt-1 text-sm text-civic-muted">{formatDate(record.created_at)}</p>
+    <div className="space-y-3">
+      {records.map((record) => (
+        <details
+          key={`${record.created_at}-${record.comment}`}
+          className="rounded-md border border-civic-line bg-white shadow-sm"
+        >
+          <summary className="cursor-pointer list-none px-4 py-4">
+            <div className="grid gap-3 lg:grid-cols-[minmax(220px,1.4fr)_minmax(160px,0.8fr)_minmax(160px,0.8fr)_minmax(120px,0.55fr)_minmax(120px,0.55fr)] lg:items-start lg:gap-4">
+              <p className="text-sm leading-6 text-civic-ink">{record.comment}</p>
+              <HistoryText label="Issue" value={record.issue_category} />
+              <DepartmentHistory department={record.responsible_department} />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted lg:hidden">
+                  Priority
+                </p>
+                <span className={`mt-1 inline-flex rounded-md border px-2.5 py-1 text-xs font-semibold ${badgeClass(record.priority)}`}>
+                  {record.priority}
+                </span>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted lg:hidden">
+                  Created
+                </p>
+                <p className="mt-1 text-sm text-civic-muted">{formatDate(record.created_at)}</p>
+              </div>
             </div>
-          </article>
-        ))}
-      </div>
+          </summary>
+          <div className="border-t border-civic-line px-4 py-4">
+            <div className="grid gap-4 lg:grid-cols-2">
+              <div className="rounded-md border border-blue-200 bg-blue-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-blue-900">Summary</p>
+                <p className="mt-1 text-sm leading-6 text-blue-950">{record.ai_summary}</p>
+              </div>
+              <div className="rounded-md border border-green-200 bg-green-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-green-900">Recommendation</p>
+                <p className="mt-1 text-sm leading-6 text-green-950">{record.suggested_action}</p>
+              </div>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <BadgeField label="Severity" value={record.severity} />
+              <DecisionField label="Escalation" value={record.escalation_level} />
+              <DecisionField label="Estimated resolution" value={record.estimated_resolution_time} />
+              <AiDetailsBlock record={record} />
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function AiDetailsBlock({ record }: { record: HistoryRecord }) {
+  return (
+    <div className="rounded-md border border-civic-line bg-white p-3">
+      <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">AI details</p>
+      <p className="mt-1 text-sm font-semibold capitalize text-civic-ink">
+        {record.sentiment} / {record.emotion} / {record.topic}
+      </p>
+      <p className="mt-1 text-xs text-civic-muted">
+        S {formatConfidence(record.confidence_scores?.sentiment)} | E{" "}
+        {formatConfidence(record.confidence_scores?.emotion)} | T{" "}
+        {formatConfidence(record.confidence_scores?.topic)}
+      </p>
     </div>
   );
 }
@@ -608,6 +697,20 @@ function HistoryText({ label, value }: { label: string; value: string }) {
     <div>
       <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted lg:hidden">{label}</p>
       <p className="mt-1 text-sm font-semibold text-civic-ink">{value}</p>
+    </div>
+  );
+}
+
+function DepartmentHistory({ department }: { department: string }) {
+  return (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted lg:hidden">Department</p>
+      <div className="mt-1 flex items-center gap-2">
+        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-civic-teal text-[11px] font-bold text-white">
+          {departmentIcon(department)}
+        </span>
+        <p className="text-sm font-semibold text-civic-ink">{department}</p>
+      </div>
     </div>
   );
 }

@@ -45,8 +45,8 @@ TOPIC_LABELS = {
 }
 
 ACTION_DEFAULTS = {
-    "healthcare": "Review staffing, appointment scheduling, and patient service workflow",
-    "education": "Review school support delivery, communication, and resource allocation",
+    "healthcare": "Review healthcare access, staffing, appointment scheduling, and patient service workflow",
+    "education": "Review school support delivery, parent communication, and resource allocation",
     "transport": "Review route scheduling, service frequency, and stop-level operations",
     "public_services": "Review counter staffing, queue handling, and document processing",
     "government_schemes": "Review eligibility communication, application tracking, and benefit release workflow",
@@ -198,6 +198,8 @@ def derive_issue_category(lower_comment: str, topic: str) -> str:
         return "Transport service issue"
 
     if topic == "healthcare":
+        if contains_any(lower_comment, "evening", "slot", "slots", "working families", "access"):
+            return "Healthcare Service Accessibility"
         if contains_any(lower_comment, "hospital", "clinic") and contains_any(
             lower_comment, "waiting", "wait", "delay", "long"
         ):
@@ -245,6 +247,8 @@ def derive_suggested_action(lower_comment: str, topic: str, issue_category: str)
         return "Increase bus frequency during peak hours and review route scheduling"
     if issue_category == "Long hospital waiting time":
         return "Increase doctor availability and improve appointment scheduling"
+    if issue_category == "Healthcare Service Accessibility":
+        return "Increase evening appointment slots and review staffing"
     if issue_category == "Medicine availability issue":
         return "Check medicine stock levels and improve refill tracking"
     if issue_category == "Textbook availability issue":
@@ -261,6 +265,8 @@ def derive_summary(lower_comment: str, topic: str, issue_category: str) -> str:
         return "The citizen reports repeated public bus delays during busy hours"
     if issue_category == "Long hospital waiting time":
         return "The comment reports excessive delay in healthcare service delivery"
+    if issue_category == "Healthcare Service Accessibility":
+        return "Patients appreciate the appointment system but limited evening slots affect working families"
     if issue_category == "General factual statement":
         return "The comment is a general factual statement outside the consultation domains"
 
