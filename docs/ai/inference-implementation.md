@@ -20,6 +20,7 @@ The module provides:
 - single-comment encoding
 - model prediction
 - sentiment, emotion, and topic label decoding
+- downstream decision-support fields are generated outside the model by `apps/api/app/recommendation.py`
 - JSON output from a command-line interface
 
 ## Inputs

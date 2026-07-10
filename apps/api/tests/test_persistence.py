@@ -79,6 +79,16 @@ class PersistenceTests(unittest.TestCase):
                 emotion="trust",
                 topic="healthcare",
                 confidence_scores={"sentiment": 0.7, "emotion": 0.6, "topic": 0.8},
+                recommendation={
+                    "issue_category": "Healthcare appointment issue",
+                    "responsible_department": "Health Department",
+                    "priority": "Medium",
+                    "severity": "Moderate",
+                    "suggested_action": "Review appointment scheduling",
+                    "ai_summary": "The comment raises a healthcare issue",
+                    "escalation_level": "Supervisor review",
+                    "estimated_resolution_time": "7-14 working days",
+                },
             )
 
         self.assertTrue(result.enabled)
@@ -88,6 +98,8 @@ class PersistenceTests(unittest.TestCase):
         self.assertEqual(query.payload["user_id"], "00000000-0000-0000-0000-000000000001")
         self.assertEqual(query.payload["comment"], "The clinic service is reliable.")
         self.assertEqual(query.payload["topic_confidence"], 0.8)
+        self.assertEqual(query.payload["responsible_department"], "Health Department")
+        self.assertEqual(query.payload["priority"], "Medium")
 
     def test_fetch_consultation_history_filters_by_user_id(self) -> None:
         query = FakeHistoryQuery()
@@ -138,6 +150,38 @@ class PersistenceTests(unittest.TestCase):
         self.assertTrue(result.enabled)
         self.assertEqual(result.records, [])
         self.assertEqual(result.error, "supabase_history_fetch_failed")
+
+    def test_fetch_consultation_history_falls_back_when_decision_columns_are_missing(self) -> None:
+        class MissingDecisionColumnQuery(FakeHistoryQuery):
+            def __init__(self) -> None:
+                super().__init__()
+                self.calls = 0
+
+            def execute(self):
+                self.calls += 1
+                if "issue_category" in (self.selected or ""):
+                    raise Exception("column consultation_analysis.issue_category does not exist")
+                return type("Response", (), {"data": [{"comment": "Legacy stored comment"}]})()
+
+        query = MissingDecisionColumnQuery()
+        client = FakeSupabaseClient(query)
+
+        with patch.dict(
+            os.environ,
+            {
+                "SUPABASE_URL": "https://example.supabase.co",
+                "SUPABASE_SERVICE_ROLE_KEY": "service-role",
+            },
+            clear=False,
+        ), patch.object(persistence, "create_supabase_client", return_value=client):
+            result = persistence.fetch_consultation_history(
+                user_id="00000000-0000-0000-0000-000000000002",
+                limit=5,
+            )
+
+        self.assertTrue(result.enabled)
+        self.assertEqual(result.records, [{"comment": "Legacy stored comment"}])
+        self.assertEqual(query.calls, 2)
 
 
 if __name__ == "__main__":

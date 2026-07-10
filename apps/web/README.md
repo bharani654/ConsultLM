@@ -8,12 +8,13 @@ Phase 16 adds a simple e-consultation analysis UI:
 - Analyze button
 - loading and error states
 - FastAPI `POST /predict` integration
-- sentiment, emotion, topic, and confidence score display
+- deterministic decision-support display: issue category, department, priority, severity, action, summary, escalation, and estimated resolution time
+- smaller AI analysis details display for sentiment, emotion, topic, and confidence scores
 
 Phase 20 adds recent prediction history:
 
 - calls FastAPI `GET /history`
-- displays latest saved predictions in a responsive table/card layout
+- displays latest saved predictions and decision-support fields in a responsive table/card layout
 - includes loading, empty, unavailable, and error states
 
 Phase 21 adds Supabase Authentication:

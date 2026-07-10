@@ -74,6 +74,9 @@ class ConsultLMApiTests(unittest.TestCase):
         self.assertEqual(response.json()["emotion"], "trust")
         self.assertEqual(response.json()["topic"], "healthcare")
         self.assertEqual(response.json()["confidence_scores"]["topic"], 0.8)
+        self.assertEqual(response.json()["responsible_department"], "Health Department")
+        self.assertIn("issue_category", response.json())
+        self.assertIn("suggested_action", response.json())
         self.assertFalse(response.json()["stored"])
 
     def test_predict_rejects_blank_comment(self) -> None:
@@ -167,6 +170,14 @@ class ConsultLMApiTests(unittest.TestCase):
                         "sentiment_confidence": 0.7,
                         "emotion_confidence": 0.6,
                         "topic_confidence": 0.8,
+                        "issue_category": "Bus service delay",
+                        "responsible_department": "Transport Department",
+                        "priority": "Medium",
+                        "severity": "Moderate",
+                        "suggested_action": "Review route scheduling",
+                        "ai_summary": "The comment raises a bus issue",
+                        "escalation_level": "Supervisor review",
+                        "estimated_resolution_time": "7-14 working days",
                         "created_at": "2026-07-07T10:00:00Z",
                     }
                 ],
@@ -188,6 +199,8 @@ class ConsultLMApiTests(unittest.TestCase):
         self.assertIsNone(payload["error"])
         self.assertEqual(payload["records"][0]["topic"], "transport")
         self.assertEqual(payload["records"][0]["confidence_scores"]["topic"], 0.8)
+        self.assertEqual(payload["records"][0]["responsible_department"], "Transport Department")
+        self.assertEqual(payload["records"][0]["priority"], "Medium")
 
     def test_history_endpoint_handles_missing_supabase(self) -> None:
         from fastapi.testclient import TestClient
@@ -269,6 +282,7 @@ class ConsultLMApiTests(unittest.TestCase):
 
             self.assertEqual(kwargs["user_id"], "00000000-0000-0000-0000-000000000001")
             self.assertEqual(kwargs["comment"], "The clinic service is reliable.")
+            self.assertEqual(kwargs["recommendation"]["responsible_department"], "Health Department")
             return PersistenceResult(enabled=True, saved=False, error="supabase_save_failed")
 
         def fake_user() -> AuthenticatedUser:

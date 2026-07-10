@@ -13,6 +13,14 @@ type Prediction = {
   emotion: string;
   topic: string;
   confidence_scores?: ConfidenceScores | null;
+  issue_category: string;
+  responsible_department: string;
+  priority: string;
+  severity: string;
+  suggested_action: string;
+  ai_summary: string;
+  escalation_level: string;
+  estimated_resolution_time: string;
 };
 
 type HistoryRecord = Prediction & {
@@ -439,7 +447,7 @@ function AuthPage() {
 }
 
 function PredictionSummary({ prediction }: { prediction: Prediction }) {
-  const rows = [
+  const analysisRows = [
     {
       label: "Sentiment",
       value: prediction.sentiment,
@@ -458,21 +466,58 @@ function PredictionSummary({ prediction }: { prediction: Prediction }) {
   ];
 
   return (
-    <div className="space-y-3">
-      {rows.map((row) => (
-        <div key={row.label} className="rounded-md border border-civic-line bg-civic-panel p-4">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">{row.label}</p>
-              <p className="mt-1 text-xl font-semibold capitalize text-civic-ink">{row.value}</p>
+    <div className="space-y-4">
+      <div className="rounded-md border border-civic-line bg-civic-panel p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">Issue category</p>
+        <p className="mt-1 text-xl font-semibold text-civic-ink">{prediction.issue_category}</p>
+        <p className="mt-3 text-sm leading-6 text-civic-muted">{prediction.ai_summary}</p>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <DecisionField label="Department" value={prediction.responsible_department} />
+        <DecisionField label="Priority" value={prediction.priority} />
+        <DecisionField label="Severity" value={prediction.severity} />
+        <DecisionField label="Escalation" value={prediction.escalation_level} />
+        <DecisionField label="Resolution" value={prediction.estimated_resolution_time} />
+      </div>
+
+      <div className="rounded-md border border-civic-line bg-white p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">Suggested action</p>
+        <p className="mt-1 text-sm leading-6 text-civic-ink">{prediction.suggested_action}</p>
+      </div>
+
+      <details className="rounded-md border border-civic-line bg-white p-4" open>
+        <summary className="cursor-pointer text-sm font-semibold text-civic-ink">
+          AI analysis details
+        </summary>
+        <div className="mt-3 grid gap-3">
+          {analysisRows.map((row) => (
+            <div key={row.label} className="rounded-md border border-civic-line bg-civic-panel p-3">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">
+                    {row.label}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold capitalize text-civic-ink">{row.value}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-xs text-civic-muted">Confidence</p>
+                  <p className="text-sm font-semibold text-civic-blue">{row.confidence}</p>
+                </div>
+              </div>
             </div>
-            <div className="rounded-md border border-civic-line bg-white px-3 py-2 text-right">
-              <p className="text-xs text-civic-muted">Confidence</p>
-              <p className="text-sm font-semibold text-civic-blue">{row.confidence}</p>
-            </div>
-          </div>
+          ))}
         </div>
-      ))}
+      </details>
+    </div>
+  );
+}
+
+function DecisionField({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-md border border-civic-line bg-white p-3">
+      <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-civic-ink">{value}</p>
     </div>
   );
 }
@@ -522,31 +567,29 @@ function HistoryPanel({
 
   return (
     <div className="overflow-hidden rounded-md border border-civic-line bg-white shadow-sm">
-      <div className="hidden grid-cols-[minmax(220px,1.5fr)_repeat(4,minmax(120px,0.75fr))] gap-4 border-b border-civic-line bg-civic-panel px-4 py-3 text-xs font-semibold uppercase tracking-wide text-civic-muted lg:grid">
+      <div className="hidden grid-cols-[minmax(220px,1.4fr)_minmax(150px,0.8fr)_minmax(150px,0.8fr)_minmax(130px,0.7fr)_minmax(130px,0.7fr)_minmax(120px,0.6fr)] gap-4 border-b border-civic-line bg-civic-panel px-4 py-3 text-xs font-semibold uppercase tracking-wide text-civic-muted lg:grid">
         <span>Comment</span>
-        <span>Sentiment</span>
-        <span>Emotion</span>
-        <span>Topic</span>
+        <span>Issue</span>
+        <span>Department</span>
+        <span>Priority</span>
+        <span>AI details</span>
         <span>Created</span>
       </div>
       <div className="divide-y divide-civic-line">
         {records.map((record) => (
           <article
             key={`${record.created_at}-${record.comment}`}
-            className="grid gap-3 px-4 py-4 lg:grid-cols-[minmax(220px,1.5fr)_repeat(4,minmax(120px,0.75fr))] lg:gap-4"
+            className="grid gap-3 px-4 py-4 lg:grid-cols-[minmax(220px,1.4fr)_minmax(150px,0.8fr)_minmax(150px,0.8fr)_minmax(130px,0.7fr)_minmax(130px,0.7fr)_minmax(120px,0.6fr)] lg:gap-4"
           >
             <p className="text-sm leading-6 text-civic-ink">{record.comment}</p>
+            <HistoryText label="Issue" value={record.issue_category} />
+            <HistoryText label="Department" value={record.responsible_department} />
+            <HistoryText label="Priority" value={`${record.priority} / ${record.severity}`} />
             <HistoryLabel
-              label="Sentiment"
-              value={record.sentiment}
-              confidence={record.confidence_scores?.sentiment}
+              label="AI details"
+              value={`${record.sentiment} / ${record.emotion} / ${record.topic}`}
+              confidence={record.confidence_scores?.topic}
             />
-            <HistoryLabel
-              label="Emotion"
-              value={record.emotion}
-              confidence={record.confidence_scores?.emotion}
-            />
-            <HistoryLabel label="Topic" value={record.topic} confidence={record.confidence_scores?.topic} />
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted lg:hidden">
                 Created
@@ -556,6 +599,15 @@ function HistoryPanel({
           </article>
         ))}
       </div>
+    </div>
+  );
+}
+
+function HistoryText({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-wide text-civic-muted lg:hidden">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-civic-ink">{value}</p>
     </div>
   );
 }

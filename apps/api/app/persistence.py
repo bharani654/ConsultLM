@@ -78,6 +78,7 @@ def save_consultation_analysis(
     emotion: str,
     topic: str,
     confidence_scores: dict[str, Any] | None,
+    recommendation: dict[str, Any] | None = None,
 ) -> PersistenceResult:
     """Save prediction output to Supabase when configuration is available."""
     if not supabase_is_configured():
@@ -91,6 +92,7 @@ def save_consultation_analysis(
 
     try:
         scores = confidence_scores or {}
+        recommendation_fields = recommendation or {}
         payload = {
             "user_id": user_id,
             "comment": comment,
@@ -100,6 +102,14 @@ def save_consultation_analysis(
             "sentiment_confidence": scores.get("sentiment"),
             "emotion_confidence": scores.get("emotion"),
             "topic_confidence": scores.get("topic"),
+            "issue_category": recommendation_fields.get("issue_category"),
+            "responsible_department": recommendation_fields.get("responsible_department"),
+            "priority": recommendation_fields.get("priority"),
+            "severity": recommendation_fields.get("severity"),
+            "suggested_action": recommendation_fields.get("suggested_action"),
+            "ai_summary": recommendation_fields.get("ai_summary"),
+            "escalation_level": recommendation_fields.get("escalation_level"),
+            "estimated_resolution_time": recommendation_fields.get("estimated_resolution_time"),
         }
         table_query(client).insert(payload).execute()
         return PersistenceResult(enabled=True, saved=True)
@@ -120,21 +130,19 @@ def fetch_consultation_history(*, user_id: str, limit: int = 20) -> HistoryResul
         return HistoryResult(enabled=True, records=[], error="supabase_package_missing")
 
     try:
-        response = (
-            table_query(client)
-            .select(
-                "comment,sentiment,emotion,topic,"
-                "sentiment_confidence,emotion_confidence,topic_confidence,created_at"
-            )
-            .eq("user_id", user_id)
-            .order("created_at", desc=True)
-            .limit(limit)
-            .execute()
-        )
+        response = execute_history_query(client, user_id=user_id, limit=limit, include_decision_support=True)
         data = getattr(response, "data", None) or []
         return HistoryResult(enabled=True, records=list(data))
     except Exception as exc:
         error_text = str(exc)
+        if any(column_name in error_text for column_name in ("issue_category", "responsible_department", "priority")):
+            try:
+                response = execute_history_query(client, user_id=user_id, limit=limit, include_decision_support=False)
+                data = getattr(response, "data", None) or []
+                return HistoryResult(enabled=True, records=list(data))
+            except Exception as retry_exc:
+                exc = retry_exc
+                error_text = str(retry_exc)
         log_supabase_error("history_fetch", exc, user_id=user_id, limit=limit)
         if "user_id" in error_text and "does not exist" in error_text:
             LOGGER.warning(
@@ -144,3 +152,33 @@ def fetch_consultation_history(*, user_id: str, limit: int = 20) -> HistoryResul
                 supabase_schema(),
             )
         return HistoryResult(enabled=True, records=[], error="supabase_history_fetch_failed")
+
+
+def execute_history_query(
+    client: Any,
+    *,
+    user_id: str,
+    limit: int,
+    include_decision_support: bool,
+) -> Any:
+    fields = (
+        "comment,sentiment,emotion,topic,"
+        "sentiment_confidence,emotion_confidence,topic_confidence,"
+        "created_at"
+    )
+    if include_decision_support:
+        fields = (
+            "comment,sentiment,emotion,topic,"
+            "sentiment_confidence,emotion_confidence,topic_confidence,"
+            "issue_category,responsible_department,priority,severity,"
+            "suggested_action,ai_summary,escalation_level,estimated_resolution_time,"
+            "created_at"
+        )
+    return (
+        table_query(client)
+        .select(fields)
+        .eq("user_id", user_id)
+        .order("created_at", desc=True)
+        .limit(limit)
+        .execute()
+    )

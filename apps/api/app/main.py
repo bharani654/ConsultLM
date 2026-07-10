@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field, field_validator
 from apps.api.app.auth import AuthenticatedUser, get_current_user
 from apps.api.app.config import parse_cors_origins
 from apps.api.app.persistence import fetch_consultation_history, save_consultation_analysis
+from apps.api.app.recommendation import generate_recommendation
 
 
 LOGGER = logging.getLogger(__name__)
@@ -74,6 +75,14 @@ class PredictResponse(BaseModel):
     emotion: str
     topic: str
     confidence_scores: ConfidenceScores | None = None
+    issue_category: str
+    responsible_department: str
+    priority: str
+    severity: str
+    suggested_action: str
+    ai_summary: str
+    escalation_level: str
+    estimated_resolution_time: str
     stored: bool = False
 
 
@@ -83,6 +92,14 @@ class HistoryRecord(BaseModel):
     emotion: str
     topic: str
     confidence_scores: ConfidenceScores
+    issue_category: str
+    responsible_department: str
+    priority: str
+    severity: str
+    suggested_action: str
+    ai_summary: str
+    escalation_level: str
+    estimated_resolution_time: str
     created_at: str
 
 
@@ -131,6 +148,14 @@ def prediction_history(
                 emotion=row.get("emotion_confidence"),
                 topic=row.get("topic_confidence"),
             ),
+            issue_category=str(row.get("issue_category") or "Not available"),
+            responsible_department=str(row.get("responsible_department") or "Not available"),
+            priority=str(row.get("priority") or "Not available"),
+            severity=str(row.get("severity") or "Not available"),
+            suggested_action=str(row.get("suggested_action") or "Not available"),
+            ai_summary=str(row.get("ai_summary") or "Not available"),
+            escalation_level=str(row.get("escalation_level") or "Not available"),
+            estimated_resolution_time=str(row.get("estimated_resolution_time") or "Not available"),
             created_at=str(row["created_at"]),
         )
         for row in history.records
@@ -154,6 +179,13 @@ def predict_comment(
         raise HTTPException(status_code=500, detail="Prediction failed") from exc
 
     confidence_scores = prediction.get("confidence_scores")
+    recommendation = generate_recommendation(
+        comment=request.comment,
+        sentiment=str(prediction["sentiment"]),
+        emotion=str(prediction["emotion"]),
+        topic=str(prediction["topic"]),
+        confidence_scores=confidence_scores if isinstance(confidence_scores, dict) else None,
+    )
     persistence_result = save_consultation_analysis(
         user_id=current_user.id,
         comment=request.comment,
@@ -161,11 +193,13 @@ def predict_comment(
         emotion=str(prediction["emotion"]),
         topic=str(prediction["topic"]),
         confidence_scores=confidence_scores if isinstance(confidence_scores, dict) else None,
+        recommendation=recommendation.to_dict(),
     )
     return PredictResponse(
         sentiment=str(prediction["sentiment"]),
         emotion=str(prediction["emotion"]),
         topic=str(prediction["topic"]),
         confidence_scores=ConfidenceScores(**confidence_scores) if confidence_scores else None,
+        **recommendation.to_dict(),
         stored=persistence_result.saved,
     )

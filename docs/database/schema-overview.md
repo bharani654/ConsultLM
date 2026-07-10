@@ -23,6 +23,14 @@ The table stores local ConsultLM analysis results:
 - `sentiment_confidence`
 - `emotion_confidence`
 - `topic_confidence`
+- `issue_category`
+- `responsible_department`
+- `priority`
+- `severity`
+- `suggested_action`
+- `ai_summary`
+- `escalation_level`
+- `estimated_resolution_time`
 - `created_at`
 
 See [Consultation Analysis Table](consultation-analysis.md) for the detailed design.

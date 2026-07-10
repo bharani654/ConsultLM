@@ -9,6 +9,8 @@ Phase 15 adds:
 
 The API calls the existing local ConsultLM inference code. It does not add React, Supabase, or deployment code.
 
+Phase 24 adds a deterministic recommendation layer after model inference. The API still returns sentiment, emotion, and topic, and also returns issue category, department, priority, severity, suggested action, summary, escalation level, and estimated resolution time.
+
 Phase 18 adds optional Supabase persistence for prediction results using:
 
 - `SUPABASE_URL`
