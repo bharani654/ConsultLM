@@ -255,11 +255,12 @@ Initial labels:
 - `skepticism`
 - `sadness`
 - `urgency`
+- `neutral`
 
 Output shape:
 
 ```text
-batch_size x 14
+batch_size x 15
 ```
 
 Future datasets may support multi-label emotion classification, but the first model should predict one primary emotion.
@@ -272,18 +273,19 @@ Task:
 single-label classification
 ```
 
-Initial Phase 4 sample topics:
+Initial broad topics:
 
 - `healthcare`
 - `education`
 - `transport`
 - `public_services`
 - `government_schemes`
+- `general`
 
 Output shape:
 
 ```text
-batch_size x 5
+batch_size x 6
 ```
 
 Future canonical datasets may distinguish broad consultation domain from detailed topic labels.
@@ -383,8 +385,8 @@ The first architecture has important limitations:
 - Synthetic or small sample data may not represent real consultation language.
 - Class imbalance can distort accuracy.
 - The model may overfit quickly on small local datasets.
-- Emotion labels are subjective and may need review or adjudication.
-- Topic labels in the Phase 4 sample are broad domains, not fine-grained policy topics.
+- Emotion labels are subjective and may need review or adjudication, especially the distinction between `none` and `neutral`.
+- Topic labels in the compact sample are broad domains plus `general`, not fine-grained policy topics.
 - Long comments may lose information if truncated at 128 tokens.
 - The tokenizer vocabulary is early and may need rebuilding after larger cleaned datasets exist.
 - Local/offline training limits model size and hyperparameter search.

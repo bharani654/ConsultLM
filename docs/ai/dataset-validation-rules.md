@@ -30,7 +30,7 @@ These column rules apply to `ai/data/raw/consultation_comments_sample_100.csv` a
 | `comment` | Yes | string | Must be non-empty after trimming and at least 3 visible characters. Comments under 3 words should be reviewed. |
 | `sentiment` | Yes | enum | Must be one of `Positive`, `Negative`, `Neutral`, `Mixed`. |
 | `emotion` | Yes | enum | Must be one of the approved emotion labels listed below. Use `none` when no emotion is visible. |
-| `topic` | Yes | enum | Must be one of `healthcare`, `education`, `transport`, `public_services`, `government_schemes` for the Phase 4 sample. |
+| `topic` | Yes | enum | Must be one of `healthcare`, `education`, `transport`, `public_services`, `government_schemes`, or `general` for compact model-training samples. |
 | `recommendation` | Yes | enum | Must be one of the approved recommendation labels listed below. |
 | `confidence_score` | Yes | decimal | Must parse as a number from `0.00` to `1.00`. Values below `0.60` require review before future training use. |
 
@@ -50,6 +50,7 @@ Approved compact emotion labels:
 - `skepticism`
 - `sadness`
 - `urgency`
+- `neutral`
 
 Approved compact recommendation labels:
 

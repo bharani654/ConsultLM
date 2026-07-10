@@ -186,8 +186,11 @@ Recommended values:
 - `skepticism`
 - `sadness`
 - `urgency`
+- `neutral`
 
 Use `emotion_primary` for the strongest visible emotion. Use `emotion_secondary` only when additional emotions are clearly present.
+
+Use `neutral` when a factual or calm tone should be modeled explicitly. Use `none` when no emotion label should be assigned.
 
 ## Topic and Category Taxonomy
 
@@ -213,6 +216,8 @@ Recommended values:
 - `technical_issue`
 - `other`
 - `unclear`
+
+For the compact model topic head, broad domain labels are `healthcare`, `education`, `transport`, `public_services`, `government_schemes`, and `general`. Use `general` for comments outside the e-consultation or public-service domain.
 
 Domain-specific topics can be added later, but additions should be documented before use.
 
@@ -306,4 +311,4 @@ The compact columns map to the broader canonical dataset design as follows:
 | `recommendation` | `recommendation_label` |
 | `confidence_score` | `sentiment_confidence` |
 
-The sample covers healthcare, education, transport, public services, and government schemes, and includes Positive, Negative, Neutral, and Mixed sentiment examples. It is not a canonical training dataset yet and should be normalized against the full schema before any future model development.
+The original sample covers healthcare, education, transport, public services, and government schemes, and includes Positive, Negative, Neutral, and Mixed sentiment examples. Later compact training samples add `general` topic examples and explicit `neutral` emotion examples for out-of-domain and factual comments. These samples are not canonical training datasets yet and should be normalized against the full schema before future production model development.

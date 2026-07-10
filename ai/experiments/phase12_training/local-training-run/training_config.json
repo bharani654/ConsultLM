@@ -1,5 +1,5 @@
 {
-  "dataset_path": "ai\\data\\raw\\consultation_comments_expanded_280.csv",
+  "dataset_path": "ai\\data\\raw\\consultation_comments_with_general_396.csv",
   "vocab_path": "ai\\tokenizer\\vocab.json",
   "tokenizer_metadata_path": "ai\\tokenizer\\vocabulary_metadata.json",
   "output_dir": "ai\\experiments\\phase12_training",

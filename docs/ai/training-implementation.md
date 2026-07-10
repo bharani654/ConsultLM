@@ -35,15 +35,16 @@ ai/data/raw/consultation_comments_sample_100.csv
 The improved local checkpoint now trains from:
 
 ```text
-ai/data/raw/consultation_comments_expanded_280.csv
+ai/data/raw/consultation_comments_with_general_396.csv
 ```
 
-This expanded dataset is still small, but it is more balanced:
+This expanded dataset is still small, but it adds out-of-domain coverage:
 
-- 280 total rows.
-- 70 rows for each sentiment label.
-- 20 rows for each emotion label.
-- 56 rows for each topic label.
+- 396 total rows.
+- 56 general non-consultation rows.
+- 60 neutral-emotion consultation rows across healthcare, education, transport, public services, and government schemes.
+- Explicit `neutral` emotion examples so neutral wording is not forced into expressive emotion labels.
+- Explicit `general` topic examples so random non-consultation comments have an out-of-domain class.
 
 Future production-quality training should use cleaned processed datasets from `ai/data/processed/`.
 
@@ -96,6 +97,7 @@ Emotion:
 - `skepticism`
 - `sadness`
 - `urgency`
+- `neutral`
 
 Topic:
 
@@ -104,6 +106,7 @@ Topic:
 - `transport`
 - `public_services`
 - `government_schemes`
+- `general`
 
 Invalid labels raise an error before training starts.
 
@@ -188,12 +191,12 @@ The improved local run reached the following final validation and test metrics:
 
 | Split | Task | Accuracy | Macro precision | Macro recall | Macro F1 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Validation | Sentiment | `0.9524` | `0.9583` | `0.9583` | `0.9583` |
-| Validation | Emotion | `0.7381` | `0.8036` | `0.8036` | `0.7633` |
-| Validation | Topic | `0.9048` | `0.8800` | `0.9229` | `0.8960` |
-| Test | Sentiment | `0.9762` | `0.9773` | `0.9722` | `0.9734` |
-| Test | Emotion | `0.8333` | `0.8524` | `0.8548` | `0.8215` |
-| Test | Topic | `0.9524` | `0.9714` | `0.9278` | `0.9443` |
+| Validation | Sentiment | `0.9831` | `0.9833` | `0.9750` | `0.9782` |
+| Validation | Emotion | `0.9492` | `0.8867` | `0.8756` | `0.8769` |
+| Validation | Topic | `0.8814` | `0.9064` | `0.8764` | `0.8827` |
+| Test | Sentiment | `0.9492` | `0.9594` | `0.9523` | `0.9536` |
+| Test | Emotion | `0.8644` | `0.8311` | `0.8156` | `0.7941` |
+| Test | Topic | `0.7966` | `0.8165` | `0.8032` | `0.8057` |
 
 ## Outputs
 
@@ -234,7 +237,7 @@ From the repository root:
 
 ```powershell
 $env:PYTHONPATH='ai/src'
-python -m consultlm_ai.training --dataset-path ai/data/raw/consultation_comments_expanded_280.csv --run-id local-training-run --epochs 12 --batch-size 16 --learning-rate 0.0003 --validation-ratio 0.15 --test-ratio 0.15
+python -m consultlm_ai.training --dataset-path ai/data/raw/consultation_comments_with_general_396.csv --run-id local-training-run --epochs 12 --batch-size 16 --learning-rate 0.0003 --validation-ratio 0.15 --test-ratio 0.15
 ```
 
 Optional example:

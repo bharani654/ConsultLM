@@ -22,9 +22,9 @@ Training configuration:
 
 | Setting | Value |
 | --- | ---: |
-| Training rows | `196` |
-| Validation rows | `42` |
-| Test rows | `42` |
+| Training rows | `278` |
+| Validation rows | `59` |
+| Test rows | `59` |
 | Epochs | `12` |
 | Batch size | `16` |
 | Learning rate | `0.0003` |
@@ -35,35 +35,41 @@ Training configuration:
 
 ## Accuracy Summary
 
-The improved run uses `ai/data/raw/consultation_comments_expanded_280.csv`.
+The improved run uses `ai/data/raw/consultation_comments_with_general_396.csv`.
 
 Dataset balance:
 
 | Label group | Balance |
 | --- | ---: |
-| Sentiment | `70` rows per sentiment |
-| Emotion | `20` rows per emotion |
-| Topic | `56` rows per topic |
+| Sentiment | `70` Positive, `70` Negative, `186` Neutral, `70` Mixed |
+| Emotion | `116` neutral, `20` none, `20` rows for each other emotion |
+| Topic | `68` rows for each consultation topic, `56` general rows |
+
+The expanded dataset keeps the previous consultation examples and adds:
+
+- `56` general non-consultation comments labeled with topic `general`.
+- `60` neutral-emotion consultation comments spread across healthcare, education, transport, public services, and government schemes.
+- Explicit `neutral` emotion examples so factual comments are not forced into expressive emotion classes.
 
 Validation metrics by selected epoch:
 
 | Epoch | Sentiment accuracy | Emotion accuracy | Topic accuracy | Validation total loss |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | `0.3095` | `0.0476` | `0.0714` | `5.6875` |
-| 4 | `0.6905` | `0.4286` | `0.6190` | `4.5580` |
-| 8 | `0.9762` | `0.5714` | `0.8095` | `2.0981` |
-| 12 | `0.9524` | `0.7381` | `0.9048` | `1.2014` |
+| 1 | `0.4068` | `0.2373` | `0.1695` | `5.6782` |
+| 4 | `0.7119` | `0.4915` | `0.5593` | `3.7885` |
+| 8 | `0.9322` | `0.8475` | `0.8136` | `1.5484` |
+| 12 | `0.9831` | `0.9492` | `0.8814` | `0.8280` |
 
 Final validation and test metrics:
 
 | Split | Task | Accuracy | Macro precision | Macro recall | Macro F1 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Validation | Sentiment | `0.9524` | `0.9583` | `0.9583` | `0.9583` |
-| Validation | Emotion | `0.7381` | `0.8036` | `0.8036` | `0.7633` |
-| Validation | Topic | `0.9048` | `0.8800` | `0.9229` | `0.8960` |
-| Test | Sentiment | `0.9762` | `0.9773` | `0.9722` | `0.9734` |
-| Test | Emotion | `0.8333` | `0.8524` | `0.8548` | `0.8215` |
-| Test | Topic | `0.9524` | `0.9714` | `0.9278` | `0.9443` |
+| Validation | Sentiment | `0.9831` | `0.9833` | `0.9750` | `0.9782` |
+| Validation | Emotion | `0.9492` | `0.8867` | `0.8756` | `0.8769` |
+| Validation | Topic | `0.8814` | `0.9064` | `0.8764` | `0.8827` |
+| Test | Sentiment | `0.9492` | `0.9594` | `0.9523` | `0.9536` |
+| Test | Emotion | `0.8644` | `0.8311` | `0.8156` | `0.7941` |
+| Test | Topic | `0.7966` | `0.8165` | `0.8032` | `0.8057` |
 
 These metrics are computed on held-out validation and test rows, not on the training rows. The model is improved, but it is still trained on a small synthetic dataset, so these numbers show better fit on the expanded sample, not production readiness.
 
@@ -73,21 +79,21 @@ Training loss decreases clearly:
 
 | Epoch | Training total loss |
 | ---: | ---: |
-| 1 | `5.9006` |
-| 4 | `4.9325` |
-| 8 | `2.0897` |
-| 12 | `0.7585` |
+| 1 | `5.9528` |
+| 4 | `4.2381` |
+| 8 | `1.7508` |
+| 12 | `0.7807` |
 
 Validation loss also decreases:
 
 | Epoch | Validation total loss |
 | ---: | ---: |
-| 1 | `5.6875` |
-| 4 | `4.5580` |
-| 8 | `2.0981` |
-| 12 | `1.2014` |
+| 1 | `5.6782` |
+| 4 | `3.7885` |
+| 8 | `1.5484` |
+| 12 | `0.8280` |
 
-This pattern shows that the expanded balanced sample is easier for the model to learn than the original 100-row sample.
+This pattern shows that the expanded sample is easier for the model to learn than the original 100-row sample, while still leaving topic errors on the held-out test split.
 
 ## Evaluation Artifacts
 
@@ -128,9 +134,9 @@ ai/experiments/phase12_training/local-training-run/evaluation_summary.json
 Observed and likely error patterns:
 
 - Sentiment errors are likely between `Mixed`, `Negative`, and `Positive`, because many realistic consultation comments contain both support and concern.
-- Emotion errors still happen because emotion has 14 classes and many comments can express more than one feeling.
-- A local check showed a transport anger sentence could still be predicted as `skepticism`, so emotion quality is better but not perfect.
-- Topic prediction improved because each topic now has clearer repeated domain words.
+- Emotion errors still happen because emotion has 15 classes and many comments can express more than one feeling.
+- Neutral emotion handling improved after adding explicit `neutral` examples, including factual consultation comments and general comments.
+- Topic prediction now has an out-of-domain `general` class, but consultation topic accuracy is lower on the test split than the previous synthetic-only run.
 - The model may still learn template wording from the synthetic dataset instead of broad real-world language.
 - Some comments include cross-domain language, such as healthcare access, school transport, or public service portals, which can blur topic boundaries.
 
@@ -148,14 +154,14 @@ The original accuracy was low for structural reasons:
 2. The training split has only 80 rows.
 3. The validation split has only 20 rows, so each mistake changes accuracy by 5 percentage points.
 4. The model predicts three tasks at once from the same small dataset.
-5. Emotion classification has 14 possible labels, which is too many for the current dataset size.
+5. Emotion classification has 15 possible labels, which is too many for the current dataset size.
 6. The transformer has far more capacity than the sample dataset can support.
 7. The vocabulary and model are trained from scratch rather than using pretrained language knowledge.
 8. The dataset is synthetic/sample-style, not a broad real-world consultation corpus.
 9. There is no class-weighting, early stopping, scheduler, or repeated-seed evaluation yet.
 10. The training run used only 3 epochs, enough for pipeline validation but not for reliable optimization.
 
-The improved run addresses the biggest near-term issue by expanding and balancing the sample dataset. The model still needs real-world data and stronger evaluation before it can be trusted.
+The improved run addresses the biggest near-term issue by adding general out-of-domain comments and neutral emotion examples. The model still needs real-world data and stronger evaluation before it can be trusted.
 
 ## Dataset Expansion Strategy
 
@@ -174,8 +180,9 @@ Expansion priorities:
 - Keep the same core labels: sentiment, emotion, topic.
 - Add balanced examples for each sentiment class.
 - Keep emotion labels balanced so `frustration` does not dominate predictions.
+- Keep the new `neutral` emotion label balanced against `none` and expressive emotions.
 - Add many more examples for labels such as `fear`, `sadness`, `urgency`, `confusion`, `skepticism`, and `disappointment`.
-- Keep domain balance across healthcare, education, transport, public services, and government schemes.
+- Keep domain balance across healthcare, education, transport, public services, government schemes, and general out-of-domain comments.
 - Add comments with clear mixed sentiment.
 - Add comments with overlapping topics and mark them for reviewer discussion.
 - Track source, collection date, and preprocessing version.
@@ -183,8 +190,8 @@ Expansion priorities:
 Minimum recommended examples per class:
 
 - Sentiment: at least `500` examples per class.
-- Topic: at least `500` examples per topic.
-- Emotion: at least `200` examples per emotion for initial experiments, more for production-quality behavior.
+- Topic: at least `500` examples per topic, including `general`.
+- Emotion: at least `200` examples per emotion, including `neutral`, for initial experiments, more for production-quality behavior.
 
 ## Training Improvements
 
@@ -226,10 +233,10 @@ Recommended sequence:
 8. Add confidence scores through softmax probability reporting.
 9. Add calibration analysis before any production usage.
 
-Model-size changes should wait until data quality improves. A larger model will likely overfit the current 100-row dataset even more quickly.
+Model-size changes should wait until data quality improves. A larger model will likely overfit the current synthetic dataset even more quickly.
 
 ## Conclusion
 
-The updated checkpoint is better than the first run. It uses a balanced 280-row dataset, trains on 196 rows only, and evaluates on separate 42-row validation and 42-row test splits.
+The updated checkpoint is better at handling random/general comments and factual neutral wording. It uses a 396-row expanded dataset, trains on 278 rows only, and evaluates on separate 59-row validation and 59-row test splits.
 
-It is still not a production-quality model. The most important next step is to collect more real consultation comments and test with comments that do not follow the synthetic training templates.
+It is still not a production-quality model. The most important next step is to collect more real consultation comments, plus more varied out-of-domain comments, and test with comments that do not follow the synthetic training templates.

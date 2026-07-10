@@ -102,6 +102,9 @@ Recommended emotion labels:
 - `skepticism`
 - `sadness`
 - `urgency`
+- `neutral`
+
+Use `neutral` when the comment is factual or calm but should still be explicitly taught as a neutral emotional tone. Use `none` when no emotional tone should be assigned.
 
 Use `emotion_intensity` as:
 
@@ -136,6 +139,8 @@ Recommended topics:
 - `unclear`
 
 If a comment discusses many topics, choose the topic most central to the recommendation or sentiment.
+
+For the compact model topic head, broad domain labels are `healthcare`, `education`, `transport`, `public_services`, `government_schemes`, and `general`. Use `general` for comments that are not about an e-consultation or public service domain.
 
 ## Recommendation Annotation
 

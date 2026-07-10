@@ -28,8 +28,16 @@ EMOTION_LABELS = (
     "skepticism",
     "sadness",
     "urgency",
+    "neutral",
 )
-TOPIC_LABELS = ("healthcare", "education", "transport", "public_services", "government_schemes")
+TOPIC_LABELS = (
+    "healthcare",
+    "education",
+    "transport",
+    "public_services",
+    "government_schemes",
+    "general",
+)
 
 
 @dataclass(frozen=True)
@@ -117,4 +125,3 @@ class ConsultLMTransformer(nn.Module):
             "emotion_logits": self.emotion_head(pooled),
             "topic_logits": self.topic_head(pooled),
         }
-

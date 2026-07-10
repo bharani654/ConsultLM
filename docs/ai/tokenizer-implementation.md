@@ -14,7 +14,7 @@ ai/src/consultlm_ai/tokenizer.py
 
 The module provides:
 
-- CSV comment loading from the Phase 4 sample dataset.
+- CSV comment loading from a compact training dataset.
 - Conservative text normalization.
 - BPE-style subword vocabulary creation.
 - Special token insertion.
@@ -24,10 +24,10 @@ The module provides:
 
 ## Source Dataset
 
-The implemented vocabulary generation reads:
+The current vocabulary artifacts were regenerated from:
 
 ```text
-ai/data/raw/consultation_comments_sample_100.csv
+ai/data/raw/consultation_comments_with_general_396.csv
 ```
 
 The `comment` column is used as the vocabulary source.
@@ -87,7 +87,7 @@ Current default settings:
 | Maximum sequence length | `128` |
 | Text normalization | Unicode NFC, trim, repeated whitespace collapsed |
 
-Because the Phase 4 sample dataset is small, the generated vocabulary may be smaller than the requested maximum size.
+Because the compact training dataset is still small, the generated vocabulary may be smaller than the requested maximum size.
 
 ## Regenerating Artifacts
 
@@ -95,7 +95,7 @@ From the repository root, run:
 
 ```powershell
 $env:PYTHONPATH='ai/src'
-python -m consultlm_ai.tokenizer --dataset ai/data/raw/consultation_comments_sample_100.csv --output-dir ai/tokenizer
+python -m consultlm_ai.tokenizer --dataset ai/data/raw/consultation_comments_with_general_396.csv --output-dir ai/tokenizer
 ```
 
 If `python` is not available on PATH, use the local Python runtime configured for the development environment.
@@ -114,7 +114,7 @@ The tests cover:
 - Vocabulary metadata.
 - Encode and decode behavior.
 - Unknown token handling.
-- Artifact generation from the Phase 4 sample CSV.
+- Artifact generation from a compact sample CSV.
 
 ## Out of Scope
 

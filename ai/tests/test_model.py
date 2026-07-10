@@ -19,8 +19,8 @@ class ConsultLMTransformerTests(unittest.TestCase):
         outputs = model(input_ids=input_ids, attention_mask=attention_mask)
 
         self.assertEqual(outputs["sentiment_logits"].shape, (2, 4))
-        self.assertEqual(outputs["emotion_logits"].shape, (2, 14))
-        self.assertEqual(outputs["topic_logits"].shape, (2, 5))
+        self.assertEqual(outputs["emotion_logits"].shape, (2, 15))
+        self.assertEqual(outputs["topic_logits"].shape, (2, 6))
 
     def test_forward_pass_accepts_padding_mask(self) -> None:
         import torch
@@ -51,4 +51,3 @@ class ConsultLMTransformerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

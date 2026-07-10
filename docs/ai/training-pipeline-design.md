@@ -135,6 +135,7 @@ Emotion labels:
 | `skepticism` | 11 |
 | `sadness` | 12 |
 | `urgency` | 13 |
+| `neutral` | 14 |
 
 Topic labels:
 
@@ -145,6 +146,7 @@ Topic labels:
 | `transport` | 2 |
 | `public_services` | 3 |
 | `government_schemes` | 4 |
+| `general` | 5 |
 
 Any future change to label IDs must create a new training configuration version.
 
