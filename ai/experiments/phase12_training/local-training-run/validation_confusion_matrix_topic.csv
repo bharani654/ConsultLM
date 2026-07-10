@@ -1,7 +1,7 @@
 actual\predicted,healthcare,education,transport,public_services,government_schemes,general
-healthcare,7,0,0,0,1,0
-education,0,9,0,1,0,0
-transport,0,1,11,1,0,0
-public_services,0,1,0,12,0,0
-government_schemes,0,0,0,0,8,0
-general,0,2,0,0,0,5
+healthcare,31,0,1,0,0,0
+education,0,31,0,0,0,0
+transport,0,0,23,0,0,0
+public_services,0,0,0,14,0,0
+government_schemes,0,0,0,0,25,1
+general,0,0,0,0,0,27

@@ -96,7 +96,7 @@ Output shapes:
 | Output | Shape |
 | --- | --- |
 | `sentiment_logits` | `batch_size x 4` |
-| `emotion_logits` | `batch_size x 15` |
+| `emotion_logits` | `batch_size x 17` |
 | `topic_logits` | `batch_size x 6` |
 
 ## Dependency

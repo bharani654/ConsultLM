@@ -1,5 +1,5 @@
 {
-  "dataset_path": "ai\\data\\raw\\consultation_comments_with_general_396.csv",
+  "dataset_path": "ai\\data\\raw\\consultation_comments_balanced_1020.csv",
   "vocab_path": "ai\\tokenizer\\vocab.json",
   "tokenizer_metadata_path": "ai\\tokenizer\\vocabulary_metadata.json",
   "output_dir": "ai\\experiments\\phase12_training",
@@ -8,7 +8,7 @@
   "validation_ratio": 0.15,
   "test_ratio": 0.15,
   "batch_size": 16,
-  "epochs": 12,
+  "epochs": 14,
   "learning_rate": 0.0003,
   "weight_decay": 0.01,
   "max_grad_norm": 1.0,

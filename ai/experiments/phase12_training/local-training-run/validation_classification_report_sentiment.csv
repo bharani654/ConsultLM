@@ -1,5 +1,5 @@
-label,precision,recall,f1,support
-Positive,1.0,1.0,1.0,11
-Negative,0.9333333333333333,1.0,0.9655172413793104,14
-Neutral,1.0,1.0,1.0,24
-Mixed,1.0,0.9,0.9473684210526316,10
+label,precision,recall,f1,accuracy,support
+Positive,1.0,1.0,1.0,1.0,36
+Negative,1.0,1.0,1.0,1.0,30
+Neutral,1.0,1.0,1.0,1.0,46
+Mixed,1.0,1.0,1.0,1.0,41

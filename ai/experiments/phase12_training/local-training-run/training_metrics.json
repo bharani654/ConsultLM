@@ -1,371 +1,429 @@
 {
   "run_id": "local-training-run",
-  "created_at": "2026-07-10T04:12:35.748918Z",
+  "created_at": "2026-07-10T05:40:42.246908Z",
   "checkpoint_path": "ai\\experiments\\phase12_training\\local-training-run\\model_checkpoint.pt",
-  "train_size": 278,
-  "validation_size": 59,
-  "test_size": 59,
+  "train_size": 714,
+  "validation_size": 153,
+  "test_size": 153,
   "epochs": [
     {
       "epoch": 1,
       "train": {
-        "total_loss": 5.9527977042728,
-        "sentiment_loss": 1.3587445848517947,
-        "emotion_loss": 2.6537996265623303,
-        "topic_loss": 1.9402535094155207
+        "total_loss": 6.067259682549371,
+        "sentiment_loss": 1.3297261105643379,
+        "emotion_loss": 2.9314175711737738,
+        "topic_loss": 1.8061160458458794
       },
       "validation": {
-        "total_loss": 5.678235173225403,
-        "sentiment_loss": 1.2805712223052979,
-        "emotion_loss": 2.641204059123993,
-        "topic_loss": 1.7564597725868225,
-        "sentiment_accuracy": 0.4067796610169492,
-        "emotion_accuracy": 0.23728813559322035,
-        "topic_accuracy": 0.1694915254237288,
-        "sentiment_macro_precision": 0.1016949152542373,
-        "sentiment_macro_recall": 0.25,
-        "sentiment_macro_f1": 0.14457831325301204,
-        "emotion_macro_precision": 0.015819209039548022,
-        "emotion_macro_recall": 0.06666666666666667,
-        "emotion_macro_f1": 0.02557077625570776,
-        "topic_macro_precision": 0.02824858757062147,
-        "topic_macro_recall": 0.16666666666666666,
-        "topic_macro_f1": 0.04830917874396135
+        "total_loss": 5.440403079986572,
+        "sentiment_loss": 1.0326920986175536,
+        "emotion_loss": 2.7813419342041015,
+        "topic_loss": 1.6263689994812012,
+        "sentiment_accuracy": 0.6862745098039216,
+        "emotion_accuracy": 0.06535947712418301,
+        "topic_accuracy": 0.477124183006536,
+        "sentiment_macro_precision": 0.7517307692307692,
+        "sentiment_macro_recall": 0.6449378461175916,
+        "sentiment_macro_f1": 0.6431724184081843,
+        "emotion_macro_precision": 0.004559963520291838,
+        "emotion_macro_recall": 0.058823529411764705,
+        "emotion_macro_f1": 0.00846381718154888,
+        "topic_macro_precision": 0.6184715370761883,
+        "topic_macro_recall": 0.4030513233411784,
+        "topic_macro_f1": 0.3337356214560742
       }
     },
     {
       "epoch": 2,
       "train": {
-        "total_loss": 5.365751518143548,
-        "sentiment_loss": 1.2389221555656857,
-        "emotion_loss": 2.3442495001686945,
-        "topic_loss": 1.782579865720537
+        "total_loss": 5.104176870981852,
+        "sentiment_loss": 0.7857862850030263,
+        "emotion_loss": 2.7700784418318007,
+        "topic_loss": 1.5483121713002523
       },
       "validation": {
-        "total_loss": 5.21351683139801,
-        "sentiment_loss": 1.1582984328269958,
-        "emotion_loss": 2.389386773109436,
-        "topic_loss": 1.6658316552639008,
-        "sentiment_accuracy": 0.4067796610169492,
-        "emotion_accuracy": 0.23728813559322035,
-        "topic_accuracy": 0.4576271186440678,
-        "sentiment_macro_precision": 0.1016949152542373,
-        "sentiment_macro_recall": 0.25,
-        "sentiment_macro_f1": 0.14457831325301204,
-        "emotion_macro_precision": 0.015819209039548022,
-        "emotion_macro_recall": 0.06666666666666667,
-        "emotion_macro_f1": 0.02557077625570776,
-        "topic_macro_precision": 0.686988936988937,
-        "topic_macro_recall": 0.5079212454212454,
-        "topic_macro_f1": 0.47501526251526255
+        "total_loss": 4.013272595405579,
+        "sentiment_loss": 0.37461798191070556,
+        "emotion_loss": 2.4953210830688475,
+        "topic_loss": 1.1433334708213807,
+        "sentiment_accuracy": 0.9215686274509803,
+        "emotion_accuracy": 0.20261437908496732,
+        "topic_accuracy": 0.7516339869281046,
+        "sentiment_macro_precision": 0.9163752913752914,
+        "sentiment_macro_recall": 0.9196270767055497,
+        "sentiment_macro_f1": 0.9161855905152758,
+        "emotion_macro_precision": 0.22341464732635624,
+        "emotion_macro_recall": 0.19372718784483492,
+        "emotion_macro_f1": 0.14659730681860167,
+        "topic_macro_precision": 0.7706413638280337,
+        "topic_macro_recall": 0.7497272155406797,
+        "topic_macro_f1": 0.7406395099965746
       }
     },
     {
       "epoch": 3,
       "train": {
-        "total_loss": 4.792267349031237,
-        "sentiment_loss": 1.0033626109361649,
-        "emotion_loss": 2.113984319898817,
-        "topic_loss": 1.6749203867382474
+        "total_loss": 3.6088817490471734,
+        "sentiment_loss": 0.32404224905702805,
+        "emotion_loss": 2.4017650763193767,
+        "topic_loss": 0.883074410756429
       },
       "validation": {
-        "total_loss": 4.480497121810913,
-        "sentiment_loss": 0.8728178143501282,
-        "emotion_loss": 2.0975914001464844,
-        "topic_loss": 1.5100877583026886,
-        "sentiment_accuracy": 0.6271186440677966,
-        "emotion_accuracy": 0.288135593220339,
-        "topic_accuracy": 0.5932203389830508,
-        "sentiment_macro_precision": 0.6405677655677655,
-        "sentiment_macro_recall": 0.6037067099567099,
-        "sentiment_macro_f1": 0.6063594334054693,
-        "emotion_macro_precision": 0.1794871794871795,
-        "emotion_macro_recall": 0.11666666666666667,
-        "emotion_macro_f1": 0.10664869721473495,
-        "topic_macro_precision": 0.5669642857142857,
-        "topic_macro_recall": 0.5659340659340659,
-        "topic_macro_f1": 0.5371064954852008
+        "total_loss": 2.7489493131637572,
+        "sentiment_loss": 0.13855543434619905,
+        "emotion_loss": 2.1574318647384643,
+        "topic_loss": 0.4529619932174683,
+        "sentiment_accuracy": 0.9673202614379085,
+        "emotion_accuracy": 0.2549019607843137,
+        "topic_accuracy": 0.9150326797385621,
+        "sentiment_macro_precision": 0.9672692172692172,
+        "sentiment_macro_recall": 0.9641304347826087,
+        "sentiment_macro_f1": 0.9649548781880883,
+        "emotion_macro_precision": 0.24727739580680755,
+        "emotion_macro_recall": 0.25368601986249045,
+        "emotion_macro_f1": 0.2178096557421817,
+        "topic_macro_precision": 0.9316477429380655,
+        "topic_macro_recall": 0.910559270219158,
+        "topic_macro_f1": 0.9183547635160538
       }
     },
     {
       "epoch": 4,
       "train": {
-        "total_loss": 4.238120463159349,
-        "sentiment_loss": 0.8840369764301512,
-        "emotion_loss": 1.8024602333704631,
-        "topic_loss": 1.5516232185893588
+        "total_loss": 2.6871078332265217,
+        "sentiment_loss": 0.18204592333899605,
+        "emotion_loss": 2.0634158982170954,
+        "topic_loss": 0.44164600074291227
       },
       "validation": {
-        "total_loss": 3.788530111312866,
-        "sentiment_loss": 0.7020026743412018,
-        "emotion_loss": 1.7359375953674316,
-        "topic_loss": 1.3505898714065552,
-        "sentiment_accuracy": 0.711864406779661,
-        "emotion_accuracy": 0.4915254237288136,
-        "topic_accuracy": 0.559322033898305,
-        "sentiment_macro_precision": 0.7070360195360195,
-        "sentiment_macro_recall": 0.71504329004329,
-        "sentiment_macro_f1": 0.7049516908212561,
-        "emotion_macro_precision": 0.3272222222222222,
-        "emotion_macro_recall": 0.39666666666666667,
-        "emotion_macro_f1": 0.299281537176274,
-        "topic_macro_precision": 0.5694444444444444,
-        "topic_macro_recall": 0.5714743589743589,
-        "topic_macro_f1": 0.5490218513034505
+        "total_loss": 2.208869659900665,
+        "sentiment_loss": 0.09082242287695408,
+        "emotion_loss": 1.8716126918792724,
+        "topic_loss": 0.2464345172047615,
+        "sentiment_accuracy": 0.9803921568627451,
+        "emotion_accuracy": 0.3137254901960784,
+        "topic_accuracy": 0.9411764705882353,
+        "sentiment_macro_precision": 0.9808897243107769,
+        "sentiment_macro_recall": 0.9807971014492753,
+        "sentiment_macro_f1": 0.9804383513593233,
+        "emotion_macro_precision": 0.31748765939942414,
+        "emotion_macro_recall": 0.33203675409557765,
+        "emotion_macro_f1": 0.2950888994495133,
+        "topic_macro_precision": 0.9515758547008547,
+        "topic_macro_recall": 0.9345631639562799,
+        "topic_macro_f1": 0.9408891100799247
       }
     },
     {
       "epoch": 5,
       "train": {
-        "total_loss": 3.499046736293369,
-        "sentiment_loss": 0.6576156036721336,
-        "emotion_loss": 1.5063368148273892,
-        "topic_loss": 1.3350942962699466
+        "total_loss": 2.1527229415045843,
+        "sentiment_loss": 0.15802379672725994,
+        "emotion_loss": 1.713806308640374,
+        "topic_loss": 0.28089283373620777
       },
       "validation": {
-        "total_loss": 3.044928193092346,
-        "sentiment_loss": 0.5087728425860405,
-        "emotion_loss": 1.3930846452713013,
-        "topic_loss": 1.1430706679821014,
-        "sentiment_accuracy": 0.8135593220338984,
-        "emotion_accuracy": 0.6610169491525424,
-        "topic_accuracy": 0.6949152542372882,
-        "sentiment_macro_precision": 0.8233766233766233,
-        "sentiment_macro_recall": 0.8021645021645022,
-        "sentiment_macro_f1": 0.8100340136054422,
-        "emotion_macro_precision": 0.44712418300653595,
-        "emotion_macro_recall": 0.551111111111111,
-        "emotion_macro_f1": 0.46002746357585067,
-        "topic_macro_precision": 0.7268518518518517,
-        "topic_macro_recall": 0.6942307692307693,
-        "topic_macro_f1": 0.6718040293040293
+        "total_loss": 1.7380650639533997,
+        "sentiment_loss": 0.03772997092455625,
+        "emotion_loss": 1.553646743297577,
+        "topic_loss": 0.14668835550546647,
+        "sentiment_accuracy": 1.0,
+        "emotion_accuracy": 0.43790849673202614,
+        "topic_accuracy": 0.9738562091503268,
+        "sentiment_macro_precision": 1.0,
+        "sentiment_macro_recall": 1.0,
+        "sentiment_macro_f1": 1.0,
+        "emotion_macro_precision": 0.4445515461086395,
+        "emotion_macro_recall": 0.44689542483660133,
+        "emotion_macro_f1": 0.427251495184916,
+        "topic_macro_precision": 0.9775502873563218,
+        "topic_macro_recall": 0.9749621939386431,
+        "topic_macro_f1": 0.975915227201992
       }
     },
     {
       "epoch": 6,
       "train": {
-        "total_loss": 2.770277460416158,
-        "sentiment_loss": 0.4602494678563542,
-        "emotion_loss": 1.1804669201374054,
-        "topic_loss": 1.1295610931184557
+        "total_loss": 1.6921054230795967,
+        "sentiment_loss": 0.10240122392359707,
+        "emotion_loss": 1.3691289570596483,
+        "topic_loss": 0.2205752355357011
       },
       "validation": {
-        "total_loss": 2.4399004578590393,
-        "sentiment_loss": 0.3615301549434662,
-        "emotion_loss": 1.153713509440422,
-        "topic_loss": 0.9246567338705063,
-        "sentiment_accuracy": 0.9152542372881356,
-        "emotion_accuracy": 0.6949152542372882,
-        "topic_accuracy": 0.8135593220338984,
-        "sentiment_macro_precision": 0.9023248792270532,
-        "sentiment_macro_recall": 0.9041666666666667,
-        "sentiment_macro_f1": 0.9015864128406121,
-        "emotion_macro_precision": 0.6362962962962962,
-        "emotion_macro_recall": 0.6366666666666667,
-        "emotion_macro_f1": 0.567929292929293,
-        "topic_macro_precision": 0.8030626780626781,
-        "topic_macro_recall": 0.819551282051282,
-        "topic_macro_f1": 0.805649824032177
+        "total_loss": 1.3407835841178894,
+        "sentiment_loss": 0.034403268899768594,
+        "emotion_loss": 1.1840695977210998,
+        "topic_loss": 0.12231073826551438,
+        "sentiment_accuracy": 1.0,
+        "emotion_accuracy": 0.5816993464052288,
+        "topic_accuracy": 0.9803921568627451,
+        "sentiment_macro_precision": 1.0,
+        "sentiment_macro_recall": 1.0,
+        "sentiment_macro_f1": 1.0,
+        "emotion_macro_precision": 0.6493612596553773,
+        "emotion_macro_recall": 0.5995013156777863,
+        "emotion_macro_f1": 0.5985426783095695,
+        "topic_macro_precision": 0.9812593703148426,
+        "topic_macro_recall": 0.981135033444816,
+        "topic_macro_f1": 0.980887765734313
       }
     },
     {
       "epoch": 7,
       "train": {
-        "total_loss": 2.1180680791536965,
-        "sentiment_loss": 0.32423293631937766,
-        "emotion_loss": 0.9058690451913409,
-        "topic_loss": 0.887966103023953
+        "total_loss": 1.348883130815294,
+        "sentiment_loss": 0.10094274116886987,
+        "emotion_loss": 1.0784221357769437,
+        "topic_loss": 0.16951825651857588
       },
       "validation": {
-        "total_loss": 1.9024878144264221,
-        "sentiment_loss": 0.2623211145401001,
-        "emotion_loss": 0.8997491151094437,
-        "topic_loss": 0.7404176145792007,
-        "sentiment_accuracy": 0.9152542372881356,
-        "emotion_accuracy": 0.7627118644067796,
-        "topic_accuracy": 0.8135593220338984,
-        "sentiment_macro_precision": 0.9023248792270532,
-        "sentiment_macro_recall": 0.9041666666666667,
-        "sentiment_macro_f1": 0.9015864128406121,
-        "emotion_macro_precision": 0.6918518518518518,
-        "emotion_macro_recall": 0.7022222222222222,
-        "emotion_macro_f1": 0.6460245310245311,
-        "topic_macro_precision": 0.811111111111111,
-        "topic_macro_recall": 0.8237179487179488,
-        "topic_macro_f1": 0.7991993464052287
+        "total_loss": 1.0014138102531434,
+        "sentiment_loss": 0.019536986388266085,
+        "emotion_loss": 0.8945835888385772,
+        "topic_loss": 0.08729324378073215,
+        "sentiment_accuracy": 1.0,
+        "emotion_accuracy": 0.738562091503268,
+        "topic_accuracy": 0.9803921568627451,
+        "sentiment_macro_precision": 1.0,
+        "sentiment_macro_recall": 1.0,
+        "sentiment_macro_f1": 1.0,
+        "emotion_macro_precision": 0.7616344783527446,
+        "emotion_macro_recall": 0.7551184110007639,
+        "emotion_macro_f1": 0.7493325903216574,
+        "topic_macro_precision": 0.9816849816849818,
+        "topic_macro_recall": 0.9822085707502374,
+        "topic_macro_f1": 0.9818533318533319
       }
     },
     {
       "epoch": 8,
       "train": {
-        "total_loss": 1.7507796949810452,
-        "sentiment_loss": 0.24981782088677087,
-        "emotion_loss": 0.7657221423255073,
-        "topic_loss": 0.735239745842086
+        "total_loss": 0.9660363886091444,
+        "sentiment_loss": 0.07771645734707515,
+        "emotion_loss": 0.7189502040545146,
+        "topic_loss": 0.1693697266280651
       },
       "validation": {
-        "total_loss": 1.5483846366405487,
-        "sentiment_loss": 0.23006712272763252,
-        "emotion_loss": 0.7229095995426178,
-        "topic_loss": 0.5954079777002335,
-        "sentiment_accuracy": 0.9322033898305084,
-        "emotion_accuracy": 0.847457627118644,
-        "topic_accuracy": 0.8135593220338984,
-        "sentiment_macro_precision": 0.9125,
-        "sentiment_macro_recall": 0.9291666666666667,
-        "sentiment_macro_f1": 0.9196401799100451,
-        "emotion_macro_precision": 0.7622222222222222,
-        "emotion_macro_recall": 0.7863492063492064,
-        "emotion_macro_f1": 0.7215520282186948,
-        "topic_macro_precision": 0.8224206349206349,
-        "topic_macro_recall": 0.8207417582417582,
-        "topic_macro_f1": 0.8073862575333163
+        "total_loss": 0.7255386650562287,
+        "sentiment_loss": 0.012195127876475453,
+        "emotion_loss": 0.6549955546855927,
+        "topic_loss": 0.05834798384457827,
+        "sentiment_accuracy": 1.0,
+        "emotion_accuracy": 0.7581699346405228,
+        "topic_accuracy": 0.9803921568627451,
+        "sentiment_macro_precision": 1.0,
+        "sentiment_macro_recall": 1.0,
+        "sentiment_macro_f1": 1.0,
+        "emotion_macro_precision": 0.7599673202614379,
+        "emotion_macro_recall": 0.7713691537220949,
+        "emotion_macro_f1": 0.7584530041277446,
+        "topic_macro_precision": 0.9816849816849818,
+        "topic_macro_recall": 0.9822085707502374,
+        "topic_macro_f1": 0.9818533318533319
       }
     },
     {
       "epoch": 9,
       "train": {
-        "total_loss": 1.39940517478519,
-        "sentiment_loss": 0.1949554400311576,
-        "emotion_loss": 0.6302979621622298,
-        "topic_loss": 0.5741517684525914
+        "total_loss": 0.7295084085729387,
+        "sentiment_loss": 0.07393200089120203,
+        "emotion_loss": 0.5136455900139278,
+        "topic_loss": 0.14193081532915433
       },
       "validation": {
-        "total_loss": 1.2418131232261658,
-        "sentiment_loss": 0.15515999123454094,
-        "emotion_loss": 0.5736842080950737,
-        "topic_loss": 0.512968935072422,
-        "sentiment_accuracy": 0.9322033898305084,
-        "emotion_accuracy": 0.864406779661017,
-        "topic_accuracy": 0.847457627118644,
-        "sentiment_macro_precision": 0.9125,
-        "sentiment_macro_recall": 0.9291666666666667,
-        "sentiment_macro_f1": 0.9196401799100451,
-        "emotion_macro_precision": 0.7733333333333333,
-        "emotion_macro_recall": 0.7996825396825397,
-        "emotion_macro_f1": 0.744567901234568,
-        "topic_macro_precision": 0.8368968993968994,
-        "topic_macro_recall": 0.8389194139194139,
-        "topic_macro_f1": 0.8349152481505423
+        "total_loss": 0.5452678740024567,
+        "sentiment_loss": 0.010608288669027388,
+        "emotion_loss": 0.46967378854751585,
+        "topic_loss": 0.06498578451573848,
+        "sentiment_accuracy": 1.0,
+        "emotion_accuracy": 0.8627450980392157,
+        "topic_accuracy": 0.9869281045751634,
+        "sentiment_macro_precision": 1.0,
+        "sentiment_macro_recall": 1.0,
+        "sentiment_macro_f1": 1.0,
+        "emotion_macro_precision": 0.8816993464052287,
+        "emotion_macro_recall": 0.8775337407690349,
+        "emotion_macro_f1": 0.8746005860830118,
+        "topic_macro_precision": 0.9871031746031745,
+        "topic_macro_recall": 0.9883814102564102,
+        "topic_macro_f1": 0.987510121177205
       }
     },
     {
       "epoch": 10,
       "train": {
-        "total_loss": 1.0860142873393164,
-        "sentiment_loss": 0.14697854883140987,
-        "emotion_loss": 0.4467545499404271,
-        "topic_loss": 0.49228117366631824
+        "total_loss": 0.5365661465459399,
+        "sentiment_loss": 0.06719825479926335,
+        "emotion_loss": 0.35148657229211594,
+        "topic_loss": 0.1178813179747926
       },
       "validation": {
-        "total_loss": 1.0266190767288208,
-        "sentiment_loss": 0.08148669265210629,
-        "emotion_loss": 0.49806002527475357,
-        "topic_loss": 0.4470723643898964,
-        "sentiment_accuracy": 0.9830508474576272,
-        "emotion_accuracy": 0.9322033898305084,
-        "topic_accuracy": 0.8983050847457628,
-        "sentiment_macro_precision": 0.9833333333333334,
-        "sentiment_macro_recall": 0.975,
-        "sentiment_macro_f1": 0.9782214156079855,
-        "emotion_macro_precision": 0.8533333333333334,
-        "emotion_macro_recall": 0.8622222222222222,
-        "emotion_macro_f1": 0.8484656084656085,
-        "topic_macro_precision": 0.9019943019943021,
-        "topic_macro_recall": 0.9032051282051282,
-        "topic_macro_f1": 0.8935987215398979
+        "total_loss": 0.40477113276720045,
+        "sentiment_loss": 0.011245035147294403,
+        "emotion_loss": 0.3524737562984228,
+        "topic_loss": 0.041052346816286445,
+        "sentiment_accuracy": 1.0,
+        "emotion_accuracy": 0.8954248366013072,
+        "topic_accuracy": 0.9803921568627451,
+        "sentiment_macro_precision": 1.0,
+        "sentiment_macro_recall": 1.0,
+        "sentiment_macro_f1": 1.0,
+        "emotion_macro_precision": 0.9131429844665139,
+        "emotion_macro_recall": 0.9035141329258977,
+        "emotion_macro_f1": 0.9061367021725077,
+        "topic_macro_precision": 0.9816743827160493,
+        "topic_macro_recall": 0.9822085707502374,
+        "topic_macro_f1": 0.9818047540135045
       }
     },
     {
       "epoch": 11,
       "train": {
-        "total_loss": 0.9467870973878436,
-        "sentiment_loss": 0.09405943202889627,
-        "emotion_loss": 0.41345367911789155,
-        "topic_loss": 0.43927399979697335
+        "total_loss": 0.4798757043149736,
+        "sentiment_loss": 0.06265074510851668,
+        "emotion_loss": 0.3221332280172242,
+        "topic_loss": 0.09509173154623972
       },
       "validation": {
-        "total_loss": 0.9236855506896973,
-        "sentiment_loss": 0.06482208147644997,
-        "emotion_loss": 0.4175707697868347,
-        "topic_loss": 0.4412926882505417,
+        "total_loss": 0.41970609575510026,
+        "sentiment_loss": 0.0073159531340934334,
+        "emotion_loss": 0.3744070500135422,
+        "topic_loss": 0.037983089894987644,
         "sentiment_accuracy": 1.0,
-        "emotion_accuracy": 0.9491525423728814,
-        "topic_accuracy": 0.8983050847457628,
+        "emotion_accuracy": 0.9019607843137255,
+        "topic_accuracy": 0.9869281045751634,
         "sentiment_macro_precision": 1.0,
         "sentiment_macro_recall": 1.0,
         "sentiment_macro_f1": 1.0,
-        "emotion_macro_precision": 0.8920634920634921,
-        "emotion_macro_recall": 0.8755555555555555,
-        "emotion_macro_f1": 0.8792592592592592,
-        "topic_macro_precision": 0.9120370370370371,
-        "topic_macro_recall": 0.9032051282051282,
-        "topic_macro_f1": 0.8931994201189247
+        "emotion_macro_precision": 0.9316608996539792,
+        "emotion_macro_recall": 0.9114463967405144,
+        "emotion_macro_f1": 0.9086146868304232,
+        "topic_macro_precision": 0.9871031746031745,
+        "topic_macro_recall": 0.9883814102564102,
+        "topic_macro_f1": 0.987510121177205
       }
     },
     {
       "epoch": 12,
       "train": {
-        "total_loss": 0.7807434913184907,
-        "sentiment_loss": 0.10063246058093177,
-        "emotion_loss": 0.3220614451501105,
-        "topic_loss": 0.3580495880709754
+        "total_loss": 0.38097165690528023,
+        "sentiment_loss": 0.0572321353169779,
+        "emotion_loss": 0.2539288477765189,
+        "topic_loss": 0.0698106715352171
       },
       "validation": {
-        "total_loss": 0.827973023056984,
-        "sentiment_loss": 0.05641912529245019,
-        "emotion_loss": 0.34116027876734734,
-        "topic_loss": 0.43039361387491226,
-        "sentiment_accuracy": 0.9830508474576272,
-        "emotion_accuracy": 0.9491525423728814,
-        "topic_accuracy": 0.8813559322033898,
-        "sentiment_macro_precision": 0.9833333333333334,
-        "sentiment_macro_recall": 0.975,
-        "sentiment_macro_f1": 0.9782214156079855,
-        "emotion_macro_precision": 0.8866666666666667,
-        "emotion_macro_recall": 0.8755555555555555,
-        "emotion_macro_f1": 0.876902356902357,
-        "topic_macro_precision": 0.9063899063899065,
-        "topic_macro_recall": 0.876419413919414,
-        "topic_macro_f1": 0.8826678980771052
+        "total_loss": 0.3246246412396431,
+        "sentiment_loss": 0.008064817410195246,
+        "emotion_loss": 0.29432061351835725,
+        "topic_loss": 0.022239206230733544,
+        "sentiment_accuracy": 1.0,
+        "emotion_accuracy": 0.9084967320261438,
+        "topic_accuracy": 0.9869281045751634,
+        "sentiment_macro_precision": 1.0,
+        "sentiment_macro_recall": 1.0,
+        "sentiment_macro_f1": 1.0,
+        "emotion_macro_precision": 0.9290966386554622,
+        "emotion_macro_recall": 0.9142984466513878,
+        "emotion_macro_f1": 0.917965367965368,
+        "topic_macro_precision": 0.988776655443322,
+        "topic_macro_recall": 0.9874169040835707,
+        "topic_macro_f1": 0.9879950840735154
+      }
+    },
+    {
+      "epoch": 13,
+      "train": {
+        "total_loss": 0.2899024173617363,
+        "sentiment_loss": 0.037397374316222136,
+        "emotion_loss": 0.17049304019245837,
+        "topic_loss": 0.08201200550215113
+      },
+      "validation": {
+        "total_loss": 0.3385115936398506,
+        "sentiment_loss": 0.00757719183457084,
+        "emotion_loss": 0.3086744759231806,
+        "topic_loss": 0.022259924607351423,
+        "sentiment_accuracy": 1.0,
+        "emotion_accuracy": 0.9084967320261438,
+        "topic_accuracy": 0.9869281045751634,
+        "sentiment_macro_precision": 1.0,
+        "sentiment_macro_recall": 1.0,
+        "sentiment_macro_f1": 1.0,
+        "emotion_macro_precision": 0.9290966386554622,
+        "emotion_macro_recall": 0.9142984466513878,
+        "emotion_macro_f1": 0.917965367965368,
+        "topic_macro_precision": 0.9871031746031745,
+        "topic_macro_recall": 0.9883814102564102,
+        "topic_macro_f1": 0.987510121177205
+      }
+    },
+    {
+      "epoch": 14,
+      "train": {
+        "total_loss": 0.28013057245148554,
+        "sentiment_loss": 0.0316291303658444,
+        "emotion_loss": 0.20382535138891802,
+        "topic_loss": 0.044676091935899526
+      },
+      "validation": {
+        "total_loss": 0.20962189622223376,
+        "sentiment_loss": 0.003339360655809287,
+        "emotion_loss": 0.1908040654845536,
+        "topic_loss": 0.015478475973941386,
+        "sentiment_accuracy": 1.0,
+        "emotion_accuracy": 0.9084967320261438,
+        "topic_accuracy": 0.9869281045751634,
+        "sentiment_macro_precision": 1.0,
+        "sentiment_macro_recall": 1.0,
+        "sentiment_macro_f1": 1.0,
+        "emotion_macro_precision": 0.9324315822585719,
+        "emotion_macro_recall": 0.9133180544945251,
+        "emotion_macro_f1": 0.917869216652178,
+        "topic_macro_precision": 0.9871031746031745,
+        "topic_macro_recall": 0.9883814102564102,
+        "topic_macro_f1": 0.987510121177205
       }
     }
   ],
   "final_validation": {
-    "total_loss": 0.827973023056984,
-    "sentiment_loss": 0.05641912529245019,
-    "emotion_loss": 0.34116027876734734,
-    "topic_loss": 0.43039361387491226,
-    "sentiment_accuracy": 0.9830508474576272,
-    "emotion_accuracy": 0.9491525423728814,
-    "topic_accuracy": 0.8813559322033898,
-    "sentiment_macro_precision": 0.9833333333333334,
-    "sentiment_macro_recall": 0.975,
-    "sentiment_macro_f1": 0.9782214156079855,
+    "total_loss": 0.20962189622223376,
+    "sentiment_loss": 0.003339360655809287,
+    "emotion_loss": 0.1908040654845536,
+    "topic_loss": 0.015478475973941386,
+    "sentiment_accuracy": 1.0,
+    "emotion_accuracy": 0.9084967320261438,
+    "topic_accuracy": 0.9869281045751634,
+    "sentiment_macro_precision": 1.0,
+    "sentiment_macro_recall": 1.0,
+    "sentiment_macro_f1": 1.0,
     "sentiment_per_class": {
       "Positive": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 11
+        "accuracy": 1.0,
+        "support": 36
       },
       "Negative": {
-        "precision": 0.9333333333333333,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.9655172413793104,
-        "support": 14
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 30
       },
       "Neutral": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 24
+        "accuracy": 1.0,
+        "support": 46
       },
       "Mixed": {
         "precision": 1.0,
-        "recall": 0.9,
-        "f1": 0.9473684210526316,
-        "support": 10
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 41
       }
     },
     "sentiment_confusion_matrix": {
@@ -377,124 +435,153 @@
       ],
       "matrix": [
         [
-          11,
+          36,
           0,
           0,
           0
         ],
         [
           0,
-          14,
+          30,
           0,
           0
         ],
         [
           0,
           0,
-          24,
+          46,
           0
         ],
         [
           0,
-          1,
           0,
-          9
+          0,
+          41
         ]
       ]
     },
-    "emotion_macro_precision": 0.8866666666666667,
-    "emotion_macro_recall": 0.8755555555555555,
-    "emotion_macro_f1": 0.876902356902357,
+    "emotion_macro_precision": 0.9324315822585719,
+    "emotion_macro_recall": 0.9133180544945251,
+    "emotion_macro_f1": 0.917869216652178,
     "emotion_per_class": {
       "none": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 6
+        "precision": 0.6,
+        "recall": 0.5454545454545454,
+        "f1": 0.5714285714285713,
+        "accuracy": 0.5454545454545454,
+        "support": 11
       },
       "approval": {
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 1
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "accuracy": 0.6666666666666666,
+        "support": 9
       },
       "gratitude": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 4
+        "accuracy": 1.0,
+        "support": 9
+      },
+      "satisfaction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 9
+      },
+      "happiness": {
+        "precision": 1.0,
+        "recall": 0.7142857142857143,
+        "f1": 0.8333333333333333,
+        "accuracy": 0.7142857142857143,
+        "support": 7
       },
       "hope": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 3
+        "accuracy": 1.0,
+        "support": 11
       },
       "trust": {
         "precision": 1.0,
-        "recall": 0.8,
-        "f1": 0.888888888888889,
-        "support": 5
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 12
       },
       "concern": {
         "precision": 1.0,
-        "recall": 0.6666666666666666,
-        "f1": 0.8,
-        "support": 3
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 6
       },
       "frustration": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 6
+        "accuracy": 1.0,
+        "support": 8
       },
       "anger": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 1
+        "accuracy": 1.0,
+        "support": 5
       },
       "disappointment": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 1
+        "accuracy": 1.0,
+        "support": 6
       },
       "fear": {
-        "precision": 0.6666666666666666,
-        "recall": 0.6666666666666666,
-        "f1": 0.6666666666666666,
-        "support": 3
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 8
       },
       "confusion": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 0
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 7
       },
       "skepticism": {
-        "precision": 1.0,
+        "precision": 0.7058823529411765,
         "recall": 1.0,
-        "f1": 1.0,
-        "support": 3
+        "f1": 0.8275862068965517,
+        "accuracy": 1.0,
+        "support": 12
       },
       "sadness": {
-        "precision": 0.8333333333333334,
-        "recall": 1.0,
-        "f1": 0.9090909090909091,
-        "support": 5
-      },
-      "urgency": {
-        "precision": 0.8,
-        "recall": 1.0,
-        "f1": 0.888888888888889,
-        "support": 4
-      },
-      "neutral": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 14
+        "accuracy": 1.0,
+        "support": 11
+      },
+      "urgency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 12
+      },
+      "neutral": {
+        "precision": 0.5454545454545454,
+        "recall": 0.6,
+        "f1": 0.5714285714285713,
+        "accuracy": 0.6,
+        "support": 10
       }
     },
     "emotion_confusion_matrix": {
@@ -502,6 +589,8 @@
         "none",
         "approval",
         "gratitude",
+        "satisfaction",
+        "happiness",
         "hope",
         "trust",
         "concern",
@@ -531,11 +620,13 @@
           0,
           0,
           0,
-          0
+          0,
+          0,
+          5
         ],
         [
           0,
-          1,
+          6,
           0,
           0,
           0,
@@ -544,36 +635,42 @@
           0,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          4,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
           0,
           0,
           0,
           3,
           0,
           0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -589,19 +686,10 @@
           0,
           0,
           0,
-          4,
+          5,
           0,
           0,
           0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
           0,
           0,
           0,
@@ -610,15 +698,721 @@
           2,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
           0
         ],
         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ]
+      ]
+    },
+    "topic_macro_precision": 0.9871031746031745,
+    "topic_macro_recall": 0.9883814102564102,
+    "topic_macro_f1": 0.987510121177205,
+    "topic_per_class": {
+      "healthcare": {
+        "precision": 1.0,
+        "recall": 0.96875,
+        "f1": 0.9841269841269841,
+        "accuracy": 0.96875,
+        "support": 32
+      },
+      "education": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 31
+      },
+      "transport": {
+        "precision": 0.9583333333333334,
+        "recall": 1.0,
+        "f1": 0.9787234042553191,
+        "accuracy": 1.0,
+        "support": 23
+      },
+      "public_services": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 14
+      },
+      "government_schemes": {
+        "precision": 1.0,
+        "recall": 0.9615384615384616,
+        "f1": 0.9803921568627451,
+        "accuracy": 0.9615384615384616,
+        "support": 26
+      },
+      "general": {
+        "precision": 0.9642857142857143,
+        "recall": 1.0,
+        "f1": 0.9818181818181818,
+        "accuracy": 1.0,
+        "support": 27
+      }
+    },
+    "topic_confusion_matrix": {
+      "labels": [
+        "healthcare",
+        "education",
+        "transport",
+        "public_services",
+        "government_schemes",
+        "general"
+      ],
+      "matrix": [
+        [
+          31,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          31,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          25,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          27
+        ]
+      ]
+    }
+  },
+  "test": {
+    "total_loss": 0.21237887889146806,
+    "sentiment_loss": 0.06814035637071356,
+    "emotion_loss": 0.10986305437982083,
+    "topic_loss": 0.0343754670349881,
+    "sentiment_accuracy": 0.9934640522875817,
+    "emotion_accuracy": 0.9607843137254902,
+    "topic_accuracy": 0.9934640522875817,
+    "sentiment_macro_precision": 0.9930555555555556,
+    "sentiment_macro_recall": 0.9932432432432432,
+    "sentiment_macro_f1": 0.99305421570519,
+    "sentiment_per_class": {
+      "Positive": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 48
+      },
+      "Negative": {
+        "precision": 0.9722222222222222,
+        "recall": 1.0,
+        "f1": 0.9859154929577464,
+        "accuracy": 1.0,
+        "support": 35
+      },
+      "Neutral": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 33
+      },
+      "Mixed": {
+        "precision": 1.0,
+        "recall": 0.972972972972973,
+        "f1": 0.9863013698630138,
+        "accuracy": 0.972972972972973,
+        "support": 37
+      }
+    },
+    "sentiment_confusion_matrix": {
+      "labels": [
+        "Positive",
+        "Negative",
+        "Neutral",
+        "Mixed"
+      ],
+      "matrix": [
+        [
+          48,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          33,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          36
+        ]
+      ]
+    },
+    "emotion_macro_precision": 0.9477124183006536,
+    "emotion_macro_recall": 0.9491978609625669,
+    "emotion_macro_f1": 0.9470588235294118,
+    "emotion_per_class": {
+      "none": {
+        "precision": 0.7777777777777778,
+        "recall": 0.6363636363636364,
+        "f1": 0.7000000000000001,
+        "accuracy": 0.6363636363636364,
+        "support": 11
+      },
+      "approval": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 7
+      },
+      "gratitude": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 8
+      },
+      "satisfaction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 13
+      },
+      "happiness": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 10
+      },
+      "hope": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 10
+      },
+      "trust": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 16
+      },
+      "concern": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 14
+      },
+      "frustration": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 6
+      },
+      "anger": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 8
+      },
+      "disappointment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 7
+      },
+      "fear": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 5
+      },
+      "confusion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 11
+      },
+      "skepticism": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 7
+      },
+      "sadness": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 7
+      },
+      "urgency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 9
+      },
+      "neutral": {
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4,
+        "accuracy": 0.5,
+        "support": 4
+      }
+    },
+    "emotion_confusion_matrix": {
+      "labels": [
+        "none",
+        "approval",
+        "gratitude",
+        "satisfaction",
+        "happiness",
+        "hope",
+        "trust",
+        "concern",
+        "frustration",
+        "anger",
+        "disappointment",
+        "fear",
+        "confusion",
+        "skepticism",
+        "sadness",
+        "urgency",
+        "neutral"
+      ],
+      "matrix": [
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
           0,
           0,
           0,
@@ -643,58 +1437,9 @@
           0,
           0,
           0,
-          1,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0,
-          0,
-          1,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          8,
           0,
           0,
           0,
@@ -714,14 +1459,15 @@
           0,
           0,
           0,
+          7,
           0,
-          3,
+          0,
+          0,
           0,
           0,
           0
         ],
         [
-          0,
           0,
           0,
           0,
@@ -735,6 +1481,28 @@
           0,
           5,
           0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
           0
         ],
         [
@@ -751,7 +1519,9 @@
           0,
           0,
           0,
-          4,
+          7,
+          0,
+          0,
           0
         ],
         [
@@ -769,49 +1539,95 @@
           0,
           0,
           0,
-          14
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
         ]
       ]
     },
-    "topic_macro_precision": 0.9063899063899065,
-    "topic_macro_recall": 0.876419413919414,
-    "topic_macro_f1": 0.8826678980771052,
+    "topic_macro_precision": 0.9944444444444445,
+    "topic_macro_recall": 0.9938271604938271,
+    "topic_macro_f1": 0.9940304871548875,
     "topic_per_class": {
       "healthcare": {
         "precision": 1.0,
-        "recall": 0.875,
-        "f1": 0.9333333333333333,
-        "support": 8
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 15
       },
       "education": {
-        "precision": 0.6923076923076923,
-        "recall": 0.9,
-        "f1": 0.7826086956521738,
-        "support": 10
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 27
       },
       "transport": {
         "precision": 1.0,
-        "recall": 0.8461538461538461,
-        "f1": 0.9166666666666666,
-        "support": 13
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 26
       },
       "public_services": {
-        "precision": 0.8571428571428571,
-        "recall": 0.9230769230769231,
-        "f1": 0.888888888888889,
-        "support": 13
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 29
       },
       "government_schemes": {
-        "precision": 0.8888888888888888,
-        "recall": 1.0,
-        "f1": 0.9411764705882353,
-        "support": 8
+        "precision": 1.0,
+        "recall": 0.9629629629629629,
+        "f1": 0.9811320754716981,
+        "accuracy": 0.9629629629629629,
+        "support": 27
       },
       "general": {
-        "precision": 1.0,
-        "recall": 0.7142857142857143,
-        "f1": 0.8333333333333333,
-        "support": 7
+        "precision": 0.9666666666666667,
+        "recall": 1.0,
+        "f1": 0.983050847457627,
+        "accuracy": 1.0,
+        "support": 29
       }
     },
     "topic_confusion_matrix": {
@@ -825,34 +1641,26 @@
       ],
       "matrix": [
         [
-          7,
+          15,
           0,
           0,
           0,
-          1,
-          0
-        ],
-        [
-          0,
-          9,
-          0,
-          1,
           0,
           0
         ],
         [
           0,
-          1,
-          11,
-          1,
+          27,
+          0,
+          0,
           0,
           0
         ],
         [
           0,
-          1,
           0,
-          12,
+          26,
+          0,
           0,
           0
         ],
@@ -860,79 +1668,13 @@
           0,
           0,
           0,
-          0,
-          8,
-          0
-        ],
-        [
-          0,
-          2,
-          0,
-          0,
-          0,
-          5
-        ]
-      ]
-    }
-  },
-  "test": {
-    "total_loss": 1.1890600621700287,
-    "sentiment_loss": 0.12867965642362833,
-    "emotion_loss": 0.5580014884471893,
-    "topic_loss": 0.5023789033293724,
-    "sentiment_accuracy": 0.9491525423728814,
-    "emotion_accuracy": 0.864406779661017,
-    "topic_accuracy": 0.7966101694915254,
-    "sentiment_macro_precision": 0.9594155844155844,
-    "sentiment_macro_recall": 0.9522792022792023,
-    "sentiment_macro_f1": 0.9536255411255411,
-    "sentiment_per_class": {
-      "Positive": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 9
-      },
-      "Negative": {
-        "precision": 1.0,
-        "recall": 0.8461538461538461,
-        "f1": 0.9166666666666666,
-        "support": 13
-      },
-      "Neutral": {
-        "precision": 0.9285714285714286,
-        "recall": 0.9629629629629629,
-        "f1": 0.9454545454545454,
-        "support": 27
-      },
-      "Mixed": {
-        "precision": 0.9090909090909091,
-        "recall": 1.0,
-        "f1": 0.9523809523809523,
-        "support": 10
-      }
-    },
-    "sentiment_confusion_matrix": {
-      "labels": [
-        "Positive",
-        "Negative",
-        "Neutral",
-        "Mixed"
-      ],
-      "matrix": [
-        [
-          9,
-          0,
+          29,
           0,
           0
         ],
         [
           0,
-          11,
-          2,
-          0
-        ],
-        [
+          0,
           0,
           0,
           26,
@@ -942,479 +1684,9 @@
           0,
           0,
           0,
-          10
-        ]
-      ]
-    },
-    "emotion_macro_precision": 0.8311111111111111,
-    "emotion_macro_recall": 0.8155555555555556,
-    "emotion_macro_f1": 0.794074074074074,
-    "emotion_per_class": {
-      "none": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 3
-      },
-      "approval": {
-        "precision": 1.0,
-        "recall": 0.8,
-        "f1": 0.888888888888889,
-        "support": 5
-      },
-      "gratitude": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 1
-      },
-      "hope": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 0
-      },
-      "trust": {
-        "precision": 0.8,
-        "recall": 1.0,
-        "f1": 0.888888888888889,
-        "support": 4
-      },
-      "concern": {
-        "precision": 1.0,
-        "recall": 0.25,
-        "f1": 0.4,
-        "support": 4
-      },
-      "frustration": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 3
-      },
-      "anger": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 4
-      },
-      "disappointment": {
-        "precision": 1.0,
-        "recall": 0.75,
-        "f1": 0.8571428571428571,
-        "support": 4
-      },
-      "fear": {
-        "precision": 0.6666666666666666,
-        "recall": 0.5,
-        "f1": 0.5714285714285715,
-        "support": 4
-      },
-      "confusion": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 4
-      },
-      "skepticism": {
-        "precision": 0.6666666666666666,
-        "recall": 1.0,
-        "f1": 0.8,
-        "support": 4
-      },
-      "sadness": {
-        "precision": 0.4,
-        "recall": 1.0,
-        "f1": 0.5714285714285715,
-        "support": 2
-      },
-      "urgency": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 2
-      },
-      "neutral": {
-        "precision": 0.9333333333333333,
-        "recall": 0.9333333333333333,
-        "f1": 0.9333333333333333,
-        "support": 15
-      }
-    },
-    "emotion_confusion_matrix": {
-      "labels": [
-        "none",
-        "approval",
-        "gratitude",
-        "hope",
-        "trust",
-        "concern",
-        "frustration",
-        "anger",
-        "disappointment",
-        "fear",
-        "confusion",
-        "skepticism",
-        "sadness",
-        "urgency",
-        "neutral"
-      ],
-      "matrix": [
-        [
-          3,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          4,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          4,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          4,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0,
-          0,
-          0,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          4,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          4,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          14
-        ]
-      ]
-    },
-    "topic_macro_precision": 0.8165223665223665,
-    "topic_macro_recall": 0.8032472157472158,
-    "topic_macro_f1": 0.8056852370577862,
-    "topic_per_class": {
-      "healthcare": {
-        "precision": 0.7142857142857143,
-        "recall": 0.7692307692307693,
-        "f1": 0.7407407407407408,
-        "support": 13
-      },
-      "education": {
-        "precision": 0.8888888888888888,
-        "recall": 0.8888888888888888,
-        "f1": 0.8888888888888888,
-        "support": 9
-      },
-      "transport": {
-        "precision": 1.0,
-        "recall": 0.75,
-        "f1": 0.8571428571428571,
-        "support": 8
-      },
-      "public_services": {
-        "precision": 0.8181818181818182,
-        "recall": 0.9,
-        "f1": 0.8571428571428572,
-        "support": 10
-      },
-      "government_schemes": {
-        "precision": 0.7,
-        "recall": 0.6363636363636364,
-        "f1": 0.6666666666666666,
-        "support": 11
-      },
-      "general": {
-        "precision": 0.7777777777777778,
-        "recall": 0.875,
-        "f1": 0.823529411764706,
-        "support": 8
-      }
-    },
-    "topic_confusion_matrix": {
-      "labels": [
-        "healthcare",
-        "education",
-        "transport",
-        "public_services",
-        "government_schemes",
-        "general"
-      ],
-      "matrix": [
-        [
-          10,
-          0,
-          0,
-          0,
-          2,
-          1
-        ],
-        [
-          0,
-          8,
-          0,
-          1,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          6,
-          1,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          0,
-          9,
-          1,
-          0
-        ],
-        [
-          4,
-          0,
-          0,
-          0,
-          7,
-          0
-        ],
-        [
-          0,
-          1,
-          0,
-          0,
-          0,
-          7
+          29
         ]
       ]
     }

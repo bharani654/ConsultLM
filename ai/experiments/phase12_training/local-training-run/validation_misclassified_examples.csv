@@ -1,0 +1,17 @@
+record_id,comment,task,true_label,predicted_label
+CLM-BAL-0291,The subsidy is still pending. The result is disappointing.,topic,government_schemes,general
+CLM-BAL-0248,"Great, another update about the public bus service while commuters still deal with frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes; I approve of the change.",emotion,approval,skepticism
+CLM-BAL-0492,The Eiffel Tower is the tallest landmark in Paris.,emotion,none,neutral
+CLM-BAL-0650,A calendar reminder was set for next Tuesday.,emotion,none,neutral
+CLM-BAL-0632,The Colosseum is an ancient amphitheater in Rome.,emotion,none,neutral
+CLM-BAL-0317,The clinc appoinment page keeps dropping patient detials. People are angry about being ignored.,topic,healthcare,transport
+CLM-BAL-0589,"Great, another update about the clinic appointment system while patients still deal with medicine stockouts, delayed checkups, long queues, and unclear referrals; I approve of the change.",emotion,approval,skepticism
+CLM-BAL-0230,"I like parts of the public bus service, yet commuters still report frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes; I am happy with the improvement.",emotion,happiness,skepticism
+CLM-BAL-0648,"The bus route notice lists new stops, fares, and arrival times.",emotion,neutral,none
+CLM-BAL-0117,"Honestly, the clinic appointment system has good bits, but medicine stockouts, delayed checkups, long queues, and unclear referrals are still a mess for patients, and I approve of the change.",emotion,approval,skepticism
+CLM-BAL-0523,Mount Everest is the highest mountain above sea level.,emotion,none,neutral
+CLM-BAL-0444,"The bus route notice lists new stops, fares, and arrival times.",emotion,neutral,none
+CLM-BAL-0665,"The scheme page lists eligibility rules, document requirements, and benefit dates.",emotion,neutral,none
+CLM-BAL-0381,"The bus route notice lists new stops, fares, and arrival times.",emotion,neutral,none
+CLM-BAL-0263,"I like parts of the public bus service, yet commuters still report frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes; I am happy with the improvement.",emotion,happiness,skepticism
+CLM-BAL-0193,"The clinic notice lists appointment hours, medicine pickup times, and referral desk details.",emotion,none,neutral

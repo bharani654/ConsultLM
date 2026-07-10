@@ -1,0 +1,9 @@
+record_id,comment,task,true_label,predicted_label
+CLM-BAL-0831,The laptop battery reached eighty percent after charging.,emotion,none,neutral
+CLM-BAL-0881,The book has twelve chapters and an index.,emotion,none,neutral
+CLM-BAL-0578,"Peak-hour bus delays keep piling up, and commuters are frustrated because the timetable is no longer reliable.",sentiment,Mixed,Negative
+CLM-BAL-0122,The subsidy is still pending. The instructions are confusing.,topic,government_schemes,general
+CLM-BAL-0899,The Taj Mahal is a white marble monument in Agra.,emotion,neutral,none
+CLM-BAL-0233,"The service office notice lists token numbers, certificate fees, and working hours.",emotion,neutral,none
+CLM-BAL-0732,"The school circular lists class timings, scholarship dates, and textbook collection steps.",emotion,none,neutral
+CLM-BAL-0302,"The clinic notice lists appointment hours, medicine pickup times, and referral desk details.",emotion,none,neutral

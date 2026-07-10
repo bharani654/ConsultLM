@@ -35,6 +35,7 @@ ai/models/*
 ai/experiments/*
 !ai/data/raw/consultation_comments_sample_100.csv
 !ai/data/raw/consultation_comments_with_general_396.csv
+!ai/data/raw/consultation_comments_balanced_1020.csv
 !ai/data/raw/README.md
 !ai/data/interim/README.md
 !ai/data/processed/README.md

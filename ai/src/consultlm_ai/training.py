@@ -124,6 +124,7 @@ class ConsultationDataset(Dataset):
 
         return {
             "record_id": record.record_id,
+            "comment": record.comment,
             "input_ids": torch.tensor(input_ids, dtype=torch.long),
             "attention_mask": torch.tensor(attention_mask, dtype=torch.long),
             "sentiment_labels": torch.tensor(SENTIMENT_TO_ID[record.sentiment], dtype=torch.long),
@@ -313,6 +314,7 @@ def evaluate(
         record_ids = list(raw_batch["record_id"])
         for row_index, record_id in enumerate(record_ids):
             prediction_row = {"record_id": str(record_id)}
+            prediction_row["comment"] = str(self_record_comment(raw_batch, row_index))
             for task, labels in TASK_LABELS.items():
                 true_index = int(batch[TASK_LABEL_FIELDS[task]][row_index].cpu())
                 predicted_index = int(batch_predictions[task][row_index])
@@ -362,10 +364,12 @@ def compute_classification_metrics(
         recall = safe_divide(true_positive, true_positive + false_negative)
         f1_score = safe_divide(2 * precision * recall, precision + recall)
         support = sum(confusion_matrix[index])
+        accuracy = recall
         per_class[label] = {
             "precision": precision,
             "recall": recall,
             "f1": f1_score,
+            "accuracy": accuracy,
             "support": support,
         }
         precisions.append(precision)
@@ -501,6 +505,7 @@ def write_evaluation_artifacts(
     evaluation: EvaluationResult,
 ) -> None:
     write_predictions_csv(run_dir / f"{split_name}_predictions.csv", evaluation.predictions)
+    write_misclassified_csv(run_dir / f"{split_name}_misclassified_examples.csv", evaluation.predictions)
     for task, labels in TASK_LABELS.items():
         confusion_matrix = evaluation.metrics[f"{task}_confusion_matrix"]
         if not isinstance(confusion_matrix, dict):
@@ -522,6 +527,7 @@ def write_evaluation_artifacts(
 def write_predictions_csv(path: Path, rows: list[dict[str, str]]) -> None:
     fieldnames = [
         "record_id",
+        "comment",
         "true_sentiment",
         "predicted_sentiment",
         "true_emotion",
@@ -533,6 +539,39 @@ def write_predictions_csv(path: Path, rows: list[dict[str, str]]) -> None:
         writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+
+
+def write_misclassified_csv(path: Path, rows: list[dict[str, str]]) -> None:
+    fieldnames = [
+        "record_id",
+        "comment",
+        "task",
+        "true_label",
+        "predicted_label",
+    ]
+    with path.open("w", encoding="utf-8", newline="") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in rows:
+            for task in TASK_LABELS:
+                true_label = row[f"true_{task}"]
+                predicted_label = row[f"predicted_{task}"]
+                if true_label != predicted_label:
+                    writer.writerow(
+                        {
+                            "record_id": row["record_id"],
+                            "comment": row["comment"],
+                            "task": task,
+                            "true_label": true_label,
+                            "predicted_label": predicted_label,
+                        }
+                    )
+
+
+def self_record_comment(raw_batch: object, row_index: int) -> str:
+    if isinstance(raw_batch, dict) and "comment" in raw_batch:
+        return list(raw_batch["comment"])[row_index]
+    return ""
 
 
 def write_confusion_matrix_csv(
@@ -549,7 +588,7 @@ def write_confusion_matrix_csv(
 
 def write_classification_report_csv(path: Path, per_class: dict[object, object]) -> None:
     with path.open("w", encoding="utf-8", newline="") as csv_file:
-        writer = csv.DictWriter(csv_file, fieldnames=["label", "precision", "recall", "f1", "support"])
+        writer = csv.DictWriter(csv_file, fieldnames=["label", "precision", "recall", "f1", "accuracy", "support"])
         writer.writeheader()
         for label, metrics in per_class.items():
             if not isinstance(metrics, dict):
@@ -560,6 +599,7 @@ def write_classification_report_csv(path: Path, per_class: dict[object, object])
                     "precision": metrics["precision"],
                     "recall": metrics["recall"],
                     "f1": metrics["f1"],
+                    "accuracy": metrics["accuracy"],
                     "support": metrics["support"],
                 }
             )

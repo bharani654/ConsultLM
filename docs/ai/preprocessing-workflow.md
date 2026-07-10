@@ -113,6 +113,8 @@ Allowed compact emotions:
 - `none`
 - `approval`
 - `gratitude`
+- `satisfaction`
+- `happiness`
 - `hope`
 - `trust`
 - `concern`

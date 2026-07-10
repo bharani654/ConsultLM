@@ -1,45 +1,49 @@
 {
   "run_id": "local-training-run",
-  "created_at": "2026-07-10T04:12:35.748918Z",
-  "dataset_path": "ai\\data\\raw\\consultation_comments_with_general_396.csv",
-  "train_size": 278,
-  "validation_size": 59,
-  "test_size": 59,
+  "created_at": "2026-07-10T05:40:42.246908Z",
+  "dataset_path": "ai\\data\\raw\\consultation_comments_balanced_1020.csv",
+  "train_size": 714,
+  "validation_size": 153,
+  "test_size": 153,
   "validation": {
-    "total_loss": 0.827973023056984,
-    "sentiment_loss": 0.05641912529245019,
-    "emotion_loss": 0.34116027876734734,
-    "topic_loss": 0.43039361387491226,
-    "sentiment_accuracy": 0.9830508474576272,
-    "emotion_accuracy": 0.9491525423728814,
-    "topic_accuracy": 0.8813559322033898,
-    "sentiment_macro_precision": 0.9833333333333334,
-    "sentiment_macro_recall": 0.975,
-    "sentiment_macro_f1": 0.9782214156079855,
+    "total_loss": 0.20962189622223376,
+    "sentiment_loss": 0.003339360655809287,
+    "emotion_loss": 0.1908040654845536,
+    "topic_loss": 0.015478475973941386,
+    "sentiment_accuracy": 1.0,
+    "emotion_accuracy": 0.9084967320261438,
+    "topic_accuracy": 0.9869281045751634,
+    "sentiment_macro_precision": 1.0,
+    "sentiment_macro_recall": 1.0,
+    "sentiment_macro_f1": 1.0,
     "sentiment_per_class": {
       "Positive": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 11
+        "accuracy": 1.0,
+        "support": 36
       },
       "Negative": {
-        "precision": 0.9333333333333333,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.9655172413793104,
-        "support": 14
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 30
       },
       "Neutral": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 24
+        "accuracy": 1.0,
+        "support": 46
       },
       "Mixed": {
         "precision": 1.0,
-        "recall": 0.9,
-        "f1": 0.9473684210526316,
-        "support": 10
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 41
       }
     },
     "sentiment_confusion_matrix": {
@@ -51,124 +55,153 @@
       ],
       "matrix": [
         [
-          11,
+          36,
           0,
           0,
           0
         ],
         [
           0,
-          14,
+          30,
           0,
           0
         ],
         [
           0,
           0,
-          24,
+          46,
           0
         ],
         [
           0,
-          1,
           0,
-          9
+          0,
+          41
         ]
       ]
     },
-    "emotion_macro_precision": 0.8866666666666667,
-    "emotion_macro_recall": 0.8755555555555555,
-    "emotion_macro_f1": 0.876902356902357,
+    "emotion_macro_precision": 0.9324315822585719,
+    "emotion_macro_recall": 0.9133180544945251,
+    "emotion_macro_f1": 0.917869216652178,
     "emotion_per_class": {
       "none": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 6
+        "precision": 0.6,
+        "recall": 0.5454545454545454,
+        "f1": 0.5714285714285713,
+        "accuracy": 0.5454545454545454,
+        "support": 11
       },
       "approval": {
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 1
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "accuracy": 0.6666666666666666,
+        "support": 9
       },
       "gratitude": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 4
+        "accuracy": 1.0,
+        "support": 9
+      },
+      "satisfaction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 9
+      },
+      "happiness": {
+        "precision": 1.0,
+        "recall": 0.7142857142857143,
+        "f1": 0.8333333333333333,
+        "accuracy": 0.7142857142857143,
+        "support": 7
       },
       "hope": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 3
+        "accuracy": 1.0,
+        "support": 11
       },
       "trust": {
         "precision": 1.0,
-        "recall": 0.8,
-        "f1": 0.888888888888889,
-        "support": 5
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 12
       },
       "concern": {
         "precision": 1.0,
-        "recall": 0.6666666666666666,
-        "f1": 0.8,
-        "support": 3
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 6
       },
       "frustration": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 6
+        "accuracy": 1.0,
+        "support": 8
       },
       "anger": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 1
+        "accuracy": 1.0,
+        "support": 5
       },
       "disappointment": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 1
+        "accuracy": 1.0,
+        "support": 6
       },
       "fear": {
-        "precision": 0.6666666666666666,
-        "recall": 0.6666666666666666,
-        "f1": 0.6666666666666666,
-        "support": 3
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 8
       },
       "confusion": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 0
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 7
       },
       "skepticism": {
-        "precision": 1.0,
+        "precision": 0.7058823529411765,
         "recall": 1.0,
-        "f1": 1.0,
-        "support": 3
+        "f1": 0.8275862068965517,
+        "accuracy": 1.0,
+        "support": 12
       },
       "sadness": {
-        "precision": 0.8333333333333334,
-        "recall": 1.0,
-        "f1": 0.9090909090909091,
-        "support": 5
-      },
-      "urgency": {
-        "precision": 0.8,
-        "recall": 1.0,
-        "f1": 0.888888888888889,
-        "support": 4
-      },
-      "neutral": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 14
+        "accuracy": 1.0,
+        "support": 11
+      },
+      "urgency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 12
+      },
+      "neutral": {
+        "precision": 0.5454545454545454,
+        "recall": 0.6,
+        "f1": 0.5714285714285713,
+        "accuracy": 0.6,
+        "support": 10
       }
     },
     "emotion_confusion_matrix": {
@@ -176,6 +209,8 @@
         "none",
         "approval",
         "gratitude",
+        "satisfaction",
+        "happiness",
         "hope",
         "trust",
         "concern",
@@ -205,11 +240,13 @@
           0,
           0,
           0,
-          0
+          0,
+          0,
+          5
         ],
         [
           0,
-          1,
+          6,
           0,
           0,
           0,
@@ -218,36 +255,42 @@
           0,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          4,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
           0,
           0,
           0,
           3,
           0,
           0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -263,19 +306,10 @@
           0,
           0,
           0,
-          4,
+          5,
           0,
           0,
           0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
           0,
           0,
           0,
@@ -284,15 +318,721 @@
           2,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
           0
         ],
         [
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ]
+      ]
+    },
+    "topic_macro_precision": 0.9871031746031745,
+    "topic_macro_recall": 0.9883814102564102,
+    "topic_macro_f1": 0.987510121177205,
+    "topic_per_class": {
+      "healthcare": {
+        "precision": 1.0,
+        "recall": 0.96875,
+        "f1": 0.9841269841269841,
+        "accuracy": 0.96875,
+        "support": 32
+      },
+      "education": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 31
+      },
+      "transport": {
+        "precision": 0.9583333333333334,
+        "recall": 1.0,
+        "f1": 0.9787234042553191,
+        "accuracy": 1.0,
+        "support": 23
+      },
+      "public_services": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 14
+      },
+      "government_schemes": {
+        "precision": 1.0,
+        "recall": 0.9615384615384616,
+        "f1": 0.9803921568627451,
+        "accuracy": 0.9615384615384616,
+        "support": 26
+      },
+      "general": {
+        "precision": 0.9642857142857143,
+        "recall": 1.0,
+        "f1": 0.9818181818181818,
+        "accuracy": 1.0,
+        "support": 27
+      }
+    },
+    "topic_confusion_matrix": {
+      "labels": [
+        "healthcare",
+        "education",
+        "transport",
+        "public_services",
+        "government_schemes",
+        "general"
+      ],
+      "matrix": [
+        [
+          31,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          31,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          25,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          27
+        ]
+      ]
+    }
+  },
+  "test": {
+    "total_loss": 0.21237887889146806,
+    "sentiment_loss": 0.06814035637071356,
+    "emotion_loss": 0.10986305437982083,
+    "topic_loss": 0.0343754670349881,
+    "sentiment_accuracy": 0.9934640522875817,
+    "emotion_accuracy": 0.9607843137254902,
+    "topic_accuracy": 0.9934640522875817,
+    "sentiment_macro_precision": 0.9930555555555556,
+    "sentiment_macro_recall": 0.9932432432432432,
+    "sentiment_macro_f1": 0.99305421570519,
+    "sentiment_per_class": {
+      "Positive": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 48
+      },
+      "Negative": {
+        "precision": 0.9722222222222222,
+        "recall": 1.0,
+        "f1": 0.9859154929577464,
+        "accuracy": 1.0,
+        "support": 35
+      },
+      "Neutral": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 33
+      },
+      "Mixed": {
+        "precision": 1.0,
+        "recall": 0.972972972972973,
+        "f1": 0.9863013698630138,
+        "accuracy": 0.972972972972973,
+        "support": 37
+      }
+    },
+    "sentiment_confusion_matrix": {
+      "labels": [
+        "Positive",
+        "Negative",
+        "Neutral",
+        "Mixed"
+      ],
+      "matrix": [
+        [
+          48,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          33,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          36
+        ]
+      ]
+    },
+    "emotion_macro_precision": 0.9477124183006536,
+    "emotion_macro_recall": 0.9491978609625669,
+    "emotion_macro_f1": 0.9470588235294118,
+    "emotion_per_class": {
+      "none": {
+        "precision": 0.7777777777777778,
+        "recall": 0.6363636363636364,
+        "f1": 0.7000000000000001,
+        "accuracy": 0.6363636363636364,
+        "support": 11
+      },
+      "approval": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 7
+      },
+      "gratitude": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 8
+      },
+      "satisfaction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 13
+      },
+      "happiness": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 10
+      },
+      "hope": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 10
+      },
+      "trust": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 16
+      },
+      "concern": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 14
+      },
+      "frustration": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 6
+      },
+      "anger": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 8
+      },
+      "disappointment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 7
+      },
+      "fear": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 5
+      },
+      "confusion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 11
+      },
+      "skepticism": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 7
+      },
+      "sadness": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 7
+      },
+      "urgency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 9
+      },
+      "neutral": {
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4,
+        "accuracy": 0.5,
+        "support": 4
+      }
+    },
+    "emotion_confusion_matrix": {
+      "labels": [
+        "none",
+        "approval",
+        "gratitude",
+        "satisfaction",
+        "happiness",
+        "hope",
+        "trust",
+        "concern",
+        "frustration",
+        "anger",
+        "disappointment",
+        "fear",
+        "confusion",
+        "skepticism",
+        "sadness",
+        "urgency",
+        "neutral"
+      ],
+      "matrix": [
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
           0,
           0,
           0,
@@ -317,58 +1057,9 @@
           0,
           0,
           0,
-          1,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0,
-          0,
-          1,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          8,
           0,
           0,
           0,
@@ -388,14 +1079,15 @@
           0,
           0,
           0,
+          7,
           0,
-          3,
+          0,
+          0,
           0,
           0,
           0
         ],
         [
-          0,
           0,
           0,
           0,
@@ -409,6 +1101,28 @@
           0,
           5,
           0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
           0
         ],
         [
@@ -425,7 +1139,9 @@
           0,
           0,
           0,
-          4,
+          7,
+          0,
+          0,
           0
         ],
         [
@@ -443,49 +1159,95 @@
           0,
           0,
           0,
-          14
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
         ]
       ]
     },
-    "topic_macro_precision": 0.9063899063899065,
-    "topic_macro_recall": 0.876419413919414,
-    "topic_macro_f1": 0.8826678980771052,
+    "topic_macro_precision": 0.9944444444444445,
+    "topic_macro_recall": 0.9938271604938271,
+    "topic_macro_f1": 0.9940304871548875,
     "topic_per_class": {
       "healthcare": {
         "precision": 1.0,
-        "recall": 0.875,
-        "f1": 0.9333333333333333,
-        "support": 8
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 15
       },
       "education": {
-        "precision": 0.6923076923076923,
-        "recall": 0.9,
-        "f1": 0.7826086956521738,
-        "support": 10
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 27
       },
       "transport": {
         "precision": 1.0,
-        "recall": 0.8461538461538461,
-        "f1": 0.9166666666666666,
-        "support": 13
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 26
       },
       "public_services": {
-        "precision": 0.8571428571428571,
-        "recall": 0.9230769230769231,
-        "f1": 0.888888888888889,
-        "support": 13
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "support": 29
       },
       "government_schemes": {
-        "precision": 0.8888888888888888,
-        "recall": 1.0,
-        "f1": 0.9411764705882353,
-        "support": 8
+        "precision": 1.0,
+        "recall": 0.9629629629629629,
+        "f1": 0.9811320754716981,
+        "accuracy": 0.9629629629629629,
+        "support": 27
       },
       "general": {
-        "precision": 1.0,
-        "recall": 0.7142857142857143,
-        "f1": 0.8333333333333333,
-        "support": 7
+        "precision": 0.9666666666666667,
+        "recall": 1.0,
+        "f1": 0.983050847457627,
+        "accuracy": 1.0,
+        "support": 29
       }
     },
     "topic_confusion_matrix": {
@@ -499,34 +1261,26 @@
       ],
       "matrix": [
         [
-          7,
+          15,
           0,
           0,
           0,
-          1,
-          0
-        ],
-        [
-          0,
-          9,
-          0,
-          1,
           0,
           0
         ],
         [
           0,
-          1,
-          11,
-          1,
+          27,
+          0,
+          0,
           0,
           0
         ],
         [
           0,
-          1,
           0,
-          12,
+          26,
+          0,
           0,
           0
         ],
@@ -534,79 +1288,13 @@
           0,
           0,
           0,
-          0,
-          8,
-          0
-        ],
-        [
-          0,
-          2,
-          0,
-          0,
-          0,
-          5
-        ]
-      ]
-    }
-  },
-  "test": {
-    "total_loss": 1.1890600621700287,
-    "sentiment_loss": 0.12867965642362833,
-    "emotion_loss": 0.5580014884471893,
-    "topic_loss": 0.5023789033293724,
-    "sentiment_accuracy": 0.9491525423728814,
-    "emotion_accuracy": 0.864406779661017,
-    "topic_accuracy": 0.7966101694915254,
-    "sentiment_macro_precision": 0.9594155844155844,
-    "sentiment_macro_recall": 0.9522792022792023,
-    "sentiment_macro_f1": 0.9536255411255411,
-    "sentiment_per_class": {
-      "Positive": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 9
-      },
-      "Negative": {
-        "precision": 1.0,
-        "recall": 0.8461538461538461,
-        "f1": 0.9166666666666666,
-        "support": 13
-      },
-      "Neutral": {
-        "precision": 0.9285714285714286,
-        "recall": 0.9629629629629629,
-        "f1": 0.9454545454545454,
-        "support": 27
-      },
-      "Mixed": {
-        "precision": 0.9090909090909091,
-        "recall": 1.0,
-        "f1": 0.9523809523809523,
-        "support": 10
-      }
-    },
-    "sentiment_confusion_matrix": {
-      "labels": [
-        "Positive",
-        "Negative",
-        "Neutral",
-        "Mixed"
-      ],
-      "matrix": [
-        [
-          9,
-          0,
+          29,
           0,
           0
         ],
         [
           0,
-          11,
-          2,
-          0
-        ],
-        [
+          0,
           0,
           0,
           26,
@@ -616,479 +1304,9 @@
           0,
           0,
           0,
-          10
-        ]
-      ]
-    },
-    "emotion_macro_precision": 0.8311111111111111,
-    "emotion_macro_recall": 0.8155555555555556,
-    "emotion_macro_f1": 0.794074074074074,
-    "emotion_per_class": {
-      "none": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 3
-      },
-      "approval": {
-        "precision": 1.0,
-        "recall": 0.8,
-        "f1": 0.888888888888889,
-        "support": 5
-      },
-      "gratitude": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 1
-      },
-      "hope": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 0
-      },
-      "trust": {
-        "precision": 0.8,
-        "recall": 1.0,
-        "f1": 0.888888888888889,
-        "support": 4
-      },
-      "concern": {
-        "precision": 1.0,
-        "recall": 0.25,
-        "f1": 0.4,
-        "support": 4
-      },
-      "frustration": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 3
-      },
-      "anger": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 4
-      },
-      "disappointment": {
-        "precision": 1.0,
-        "recall": 0.75,
-        "f1": 0.8571428571428571,
-        "support": 4
-      },
-      "fear": {
-        "precision": 0.6666666666666666,
-        "recall": 0.5,
-        "f1": 0.5714285714285715,
-        "support": 4
-      },
-      "confusion": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 4
-      },
-      "skepticism": {
-        "precision": 0.6666666666666666,
-        "recall": 1.0,
-        "f1": 0.8,
-        "support": 4
-      },
-      "sadness": {
-        "precision": 0.4,
-        "recall": 1.0,
-        "f1": 0.5714285714285715,
-        "support": 2
-      },
-      "urgency": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 2
-      },
-      "neutral": {
-        "precision": 0.9333333333333333,
-        "recall": 0.9333333333333333,
-        "f1": 0.9333333333333333,
-        "support": 15
-      }
-    },
-    "emotion_confusion_matrix": {
-      "labels": [
-        "none",
-        "approval",
-        "gratitude",
-        "hope",
-        "trust",
-        "concern",
-        "frustration",
-        "anger",
-        "disappointment",
-        "fear",
-        "confusion",
-        "skepticism",
-        "sadness",
-        "urgency",
-        "neutral"
-      ],
-      "matrix": [
-        [
-          3,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          4,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          4,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          4,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0,
-          0,
-          0,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          4,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          4,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          14
-        ]
-      ]
-    },
-    "topic_macro_precision": 0.8165223665223665,
-    "topic_macro_recall": 0.8032472157472158,
-    "topic_macro_f1": 0.8056852370577862,
-    "topic_per_class": {
-      "healthcare": {
-        "precision": 0.7142857142857143,
-        "recall": 0.7692307692307693,
-        "f1": 0.7407407407407408,
-        "support": 13
-      },
-      "education": {
-        "precision": 0.8888888888888888,
-        "recall": 0.8888888888888888,
-        "f1": 0.8888888888888888,
-        "support": 9
-      },
-      "transport": {
-        "precision": 1.0,
-        "recall": 0.75,
-        "f1": 0.8571428571428571,
-        "support": 8
-      },
-      "public_services": {
-        "precision": 0.8181818181818182,
-        "recall": 0.9,
-        "f1": 0.8571428571428572,
-        "support": 10
-      },
-      "government_schemes": {
-        "precision": 0.7,
-        "recall": 0.6363636363636364,
-        "f1": 0.6666666666666666,
-        "support": 11
-      },
-      "general": {
-        "precision": 0.7777777777777778,
-        "recall": 0.875,
-        "f1": 0.823529411764706,
-        "support": 8
-      }
-    },
-    "topic_confusion_matrix": {
-      "labels": [
-        "healthcare",
-        "education",
-        "transport",
-        "public_services",
-        "government_schemes",
-        "general"
-      ],
-      "matrix": [
-        [
-          10,
-          0,
-          0,
-          0,
-          2,
-          1
-        ],
-        [
-          0,
-          8,
-          0,
-          1,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          6,
-          1,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          0,
-          9,
-          1,
-          0
-        ],
-        [
-          4,
-          0,
-          0,
-          0,
-          7,
-          0
-        ],
-        [
-          0,
-          1,
-          0,
-          0,
-          0,
-          7
+          29
         ]
       ]
     }

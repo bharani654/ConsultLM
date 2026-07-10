@@ -1,60 +1,154 @@
-record_id,true_sentiment,predicted_sentiment,true_emotion,predicted_emotion,true_topic,predicted_topic
-C044,Positive,Positive,hope,hope,public_services,public_services
-NEU-HC-008,Neutral,Neutral,neutral,neutral,healthcare,government_schemes
-C241,Negative,Negative,sadness,sadness,healthcare,healthcare
-C250,Negative,Negative,sadness,sadness,government_schemes,government_schemes
-C272,Mixed,Mixed,urgency,urgency,education,education
-C232,Mixed,Mixed,fear,fear,education,education
-C168,Negative,Negative,frustration,frustration,transport,transport
-GEN-038,Neutral,Neutral,neutral,neutral,general,general
-C158,Mixed,Mixed,concern,urgency,transport,transport
-C035,Positive,Positive,gratitude,gratitude,government_schemes,government_schemes
-C269,Mixed,Mixed,urgency,urgency,public_services,public_services
-C123,Neutral,Neutral,skepticism,skepticism,transport,transport
-C243,Negative,Negative,sadness,sadness,transport,transport
-C054,Positive,Positive,hope,hope,public_services,public_services
-C100,Neutral,Neutral,none,none,government_schemes,government_schemes
-NEU-TR-001,Neutral,Neutral,neutral,neutral,transport,transport
-C056,Positive,Positive,hope,hope,healthcare,healthcare
-GEN-026,Neutral,Neutral,neutral,neutral,general,education
-GEN-049,Neutral,Neutral,neutral,neutral,general,education
-C069,Positive,Positive,trust,trust,public_services,public_services
-C165,Negative,Negative,frustration,frustration,government_schemes,government_schemes
-C271,Mixed,Mixed,urgency,urgency,healthcare,healthcare
-C222,Negative,Negative,fear,sadness,education,education
-C150,Neutral,Neutral,concern,concern,government_schemes,government_schemes
-C092,Neutral,Neutral,none,none,education,education
-C144,Neutral,Neutral,concern,concern,public_services,public_services
-C076,Positive,Positive,trust,trust,healthcare,healthcare
-NEU-TR-003,Neutral,Neutral,neutral,neutral,transport,education
-C204,Negative,Negative,disappointment,disappointment,public_services,public_services
-C189,Negative,Negative,anger,anger,public_services,public_services
-C247,Negative,Negative,sadness,sadness,education,education
-C128,Neutral,Neutral,skepticism,skepticism,transport,transport
-NEU-HC-007,Neutral,Neutral,neutral,neutral,healthcare,healthcare
-C078,Mixed,Negative,trust,fear,transport,transport
-C179,Negative,Negative,frustration,frustration,public_services,public_services
-C098,Neutral,Neutral,none,none,transport,transport
-C224,Negative,Negative,fear,fear,public_services,public_services
-NEU-PS-011,Neutral,Neutral,neutral,neutral,public_services,education
-C030,Positive,Positive,gratitude,gratitude,government_schemes,government_schemes
-GEN-033,Neutral,Neutral,neutral,neutral,general,general
-C067,Positive,Positive,trust,trust,education,education
-GEN-019,Neutral,Neutral,neutral,neutral,general,general
-NEU-ED-003,Neutral,Neutral,neutral,neutral,education,public_services
-C277,Mixed,Mixed,urgency,urgency,education,education
-GEN-052,Neutral,Neutral,neutral,neutral,general,general
-C174,Negative,Negative,frustration,frustration,public_services,public_services
-C140,Mixed,Mixed,skepticism,skepticism,government_schemes,government_schemes
-C178,Negative,Negative,frustration,frustration,transport,transport
-C073,Positive,Positive,trust,trust,transport,transport
-C252,Mixed,Mixed,sadness,sadness,education,education
-C089,Neutral,Neutral,none,none,public_services,public_services
-C095,Neutral,Neutral,none,none,government_schemes,government_schemes
-NEU-TR-004,Neutral,Neutral,neutral,neutral,transport,public_services
-C027,Positive,Positive,gratitude,gratitude,education,education
-C176,Negative,Negative,frustration,frustration,healthcare,healthcare
-GEN-010,Neutral,Neutral,neutral,neutral,general,general
-C003,Positive,Positive,approval,approval,transport,transport
-C039,Mixed,Mixed,gratitude,gratitude,public_services,public_services
-C086,Neutral,Neutral,none,none,healthcare,healthcare
+record_id,comment,true_sentiment,predicted_sentiment,true_emotion,predicted_emotion,true_topic,predicted_topic
+CLM-BAL-0273,"The notice about the municipal service counter lists the timeline and contact point, and I am skeptical that the promise will be kept.",Neutral,Neutral,skepticism,skepticism,public_services,public_services
+CLM-BAL-0862,"Honestly, the school support plan has good bits, but late textbooks, crowded classrooms, confusing fee notices, and unclear scholarship rules are still a mess for students and parents, and I hope the next phase continues this progress.",Mixed,Mixed,hope,hope,education,education
+CLM-BAL-0930,"Good progress at the web page: clear wording, useful examples, and simple formatting. I trust the team to keep it reliable.",Positive,Positive,trust,trust,general,general
+CLM-BAL-0366,The resturant menu had tomoto soup and bred. It is sad to see people left behind.,Negative,Negative,sadness,sadness,general,general
+CLM-BAL-0762,"The notice about the public bus service lists the timeline and contact point, and the instructions are confusing.",Neutral,Neutral,confusion,confusion,transport,transport
+CLM-BAL-0291,The subsidy is still pending. The result is disappointing.,Negative,Negative,disappointment,disappointment,government_schemes,general
+CLM-BAL-0793,"The notice about the public bus service lists the timeline and contact point, and this needs urgent attention.",Neutral,Neutral,urgency,urgency,transport,transport
+CLM-BAL-0212,"Please fix the public bus service. Frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes are causing real problems, and it is sad to see people left behind.",Negative,Negative,sadness,sadness,transport,transport
+CLM-BAL-0811,"Good progress at the health center: shorter queues, available medicine, and clearer doctor schedules. I am satisfied with the result.",Positive,Positive,satisfaction,satisfaction,healthcare,healthcare
+CLM-BAL-0789,Can the team explain the current steps for the school support plan at the school office? It is sad to see people left behind.,Neutral,Neutral,sadness,sadness,education,education
+CLM-BAL-0019,"The reference note has clear wording, useful examples, and simple formatting, but broken links, missing context, vague wording, and confusing examples still need attention, and this needs urgent attention.",Mixed,Mixed,urgency,urgency,general,general
+CLM-BAL-0261,"I support the welfare scheme portal because it gives applicants clear eligibility, timely benefits, and simple application tracking, and I appreciate the effort.",Positive,Positive,gratitude,gratitude,government_schemes,government_schemes
+CLM-BAL-0050,"Great, another update about the reference note while readers still deal with broken links, missing context, vague wording, and confusing examples; I hope the next phase continues this progress.",Mixed,Mixed,hope,hope,general,general
+CLM-BAL-0839,"The report describes the clinic appointment system, the health center, and the next scheduled update with no emotional wording.",Neutral,Neutral,none,none,healthcare,healthcare
+CLM-BAL-1009,The schol fee notice is confuzing for parents. The repeated delays are frustrating.,Negative,Negative,frustration,frustration,education,education
+CLM-BAL-0419,"Please fix the municipal service counter. Long queues, missing forms, repeated visits, and unclear token numbers are causing real problems, and people are angry about being ignored.",Negative,Negative,anger,anger,public_services,public_services
+CLM-BAL-0355,"Commuters still face frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes at the bus stop; it is sad to see people left behind.",Negative,Negative,sadness,sadness,transport,transport
+CLM-BAL-0738,"The public bus service is working well for commuters; reliable buses, safer stops, and clear route updates, and I am satisfied with the result.",Positive,Positive,satisfaction,satisfaction,transport,transport
+CLM-BAL-0248,"Great, another update about the public bus service while commuters still deal with frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes; I approve of the change.",Mixed,Mixed,approval,skepticism,transport,transport
+CLM-BAL-0492,The Eiffel Tower is the tallest landmark in Paris.,Neutral,Neutral,none,neutral,general,general
+CLM-BAL-0650,A calendar reminder was set for next Tuesday.,Neutral,Neutral,none,neutral,general,general
+CLM-BAL-0436,Can the team explain the current steps for the welfare scheme portal at the scheme help desk? This needs urgent attention.,Neutral,Neutral,urgency,urgency,government_schemes,government_schemes
+CLM-BAL-0303,"Good progress at the bus stop: reliable buses, safer stops, and clear route updates. I trust the team to keep it reliable.",Positive,Positive,trust,trust,transport,transport
+CLM-BAL-0960,"The notice about the clinic appointment system lists the timeline, contact point, and next review date with no emotional wording.",Neutral,Neutral,none,none,healthcare,healthcare
+CLM-BAL-0199,"The report describes the public bus service, the bus stop, and the next scheduled update with no emotional wording.",Neutral,Neutral,none,none,transport,transport
+CLM-BAL-0437,"Please fix the reference note. Broken links, missing context, vague wording, and confusing examples are causing real problems, and I am skeptical that the promise will be kept.",Negative,Negative,skepticism,skepticism,general,general
+CLM-BAL-0500,Can the team explain the current steps for the school support plan at the school office? This needs urgent attention.,Neutral,Neutral,urgency,urgency,education,education
+CLM-BAL-0632,The Colosseum is an ancient amphitheater in Rome.,Neutral,Neutral,none,neutral,general,general
+CLM-BAL-0150,The clinc appoinment page keeps dropping patient detials. The repeated delays are frustrating.,Negative,Negative,frustration,frustration,healthcare,healthcare
+CLM-BAL-0415,"The clinic notice lists appointment hours, medicine pickup times, and referral desk details.",Neutral,Neutral,neutral,neutral,healthcare,healthcare
+CLM-BAL-0600,"I support the school support plan because it gives students and parents better classrooms, useful lessons, and easier scholarship access, and I approve of the change.",Positive,Positive,approval,approval,education,education
+CLM-BAL-0211,"Great, another update about the school support plan while students and parents still deal with late textbooks, crowded classrooms, confusing fee notices, and unclear scholarship rules; the instructions are confusing.",Mixed,Mixed,confusion,confusion,education,education
+CLM-BAL-0806,"The school support plan is failing students and parents because of late textbooks, crowded classrooms, confusing fee notices, and unclear scholarship rules, and the result is disappointing.",Negative,Negative,disappointment,disappointment,education,education
+CLM-BAL-0857,"The clinic appointment system is working well for patients; shorter queues, available medicine, and clearer doctor schedules, and I hope the next phase continues this progress.",Positive,Positive,hope,hope,healthcare,healthcare
+CLM-BAL-0214,"The report describes the school support plan, the school office, and the next scheduled update with no emotional wording.",Neutral,Neutral,none,none,education,education
+CLM-BAL-0178,"Great, another update about the clinic appointment system while patients still deal with medicine stockouts, delayed checkups, long queues, and unclear referrals; I appreciate the effort.",Mixed,Mixed,gratitude,gratitude,healthcare,healthcare
+CLM-BAL-0317,The clinc appoinment page keeps dropping patient detials. People are angry about being ignored.,Negative,Negative,anger,anger,healthcare,transport
+CLM-BAL-0478,"The welfare scheme portal has clear eligibility, timely benefits, and simple application tracking, but pending subsidies, repeated document uploads, unclear eligibility, and slow approvals still need attention, and I am concerned about the impact.",Mixed,Mixed,concern,concern,government_schemes,government_schemes
+CLM-BAL-0054,"Honestly, the reference note has good bits, but broken links, missing context, vague wording, and confusing examples are still a mess for readers, and I appreciate the effort.",Mixed,Mixed,gratitude,gratitude,general,general
+CLM-BAL-0963,"The notice about the school support plan lists the timeline and contact point, and this needs urgent attention.",Neutral,Neutral,urgency,urgency,education,education
+CLM-BAL-0819,The report describes the school support plan and the next scheduled update; I am skeptical that the promise will be kept.,Neutral,Neutral,skepticism,skepticism,education,education
+CLM-BAL-0742,"Great, another update about the school support plan while students and parents still deal with late textbooks, crowded classrooms, confusing fee notices, and unclear scholarship rules; I hope the next phase continues this progress.",Mixed,Mixed,hope,hope,education,education
+CLM-BAL-0034,"The reference note is working well for readers; clear wording, useful examples, and simple formatting, and I appreciate the effort.",Positive,Positive,gratitude,gratitude,general,general
+CLM-BAL-0440,The report describes the clinic appointment system and the next scheduled update; this needs urgent attention.,Neutral,Neutral,urgency,urgency,healthcare,healthcare
+CLM-BAL-0451,"Good progress at the school office: better classrooms, useful lessons, and easier scholarship access. I hope the next phase continues this progress.",Positive,Positive,hope,hope,education,education
+CLM-BAL-0508,"Please fix the welfare scheme portal. Pending subsidies, repeated document uploads, unclear eligibility, and slow approvals are causing real problems, and it is sad to see people left behind.",Negative,Negative,sadness,sadness,government_schemes,government_schemes
+CLM-BAL-0745,"I like parts of the welfare scheme portal, yet applicants still report pending subsidies, repeated document uploads, unclear eligibility, and slow approvals; it is sad to see people left behind.",Mixed,Mixed,sadness,sadness,government_schemes,government_schemes
+CLM-BAL-0820,"I support the school support plan because it gives students and parents better classrooms, useful lessons, and easier scholarship access, and I hope the next phase continues this progress.",Positive,Positive,hope,hope,education,education
+CLM-BAL-1017,"Good progress at the school office: better classrooms, useful lessons, and easier scholarship access. I approve of the change.",Positive,Positive,approval,approval,education,education
+CLM-BAL-0086,"Good progress at the scheme help desk: clear eligibility, timely benefits, and simple application tracking. I appreciate the effort.",Positive,Positive,gratitude,gratitude,government_schemes,government_schemes
+CLM-BAL-0749,"Great, another update about the welfare scheme portal while applicants still deal with pending subsidies, repeated document uploads, unclear eligibility, and slow approvals; I am skeptical that the promise will be kept.",Mixed,Mixed,skepticism,skepticism,government_schemes,government_schemes
+CLM-BAL-0373,The report describes the clinic appointment system and the next scheduled update; I trust the team to keep it reliable.,Neutral,Neutral,trust,trust,healthcare,healthcare
+CLM-BAL-0558,"The notice about the school support plan lists the timeline and contact point, and this needs urgent attention.",Neutral,Neutral,urgency,urgency,education,education
+CLM-BAL-0222,"The notice about the reference note lists the timeline and contact point, and families are afraid the problem will get worse.",Neutral,Neutral,fear,fear,general,general
+CLM-BAL-0602,"The reference note has clear wording, useful examples, and simple formatting, but broken links, missing context, vague wording, and confusing examples still need attention, and I am satisfied with the result.",Mixed,Mixed,satisfaction,satisfaction,general,general
+CLM-BAL-0065,"Honestly, the municipal service counter has good bits, but long queues, missing forms, repeated visits, and unclear token numbers are still a mess for residents, and I hope the next phase continues this progress.",Mixed,Mixed,hope,hope,public_services,public_services
+CLM-BAL-0895,"The notice about the reference note lists the timeline and contact point, and I am skeptical that the promise will be kept.",Neutral,Neutral,skepticism,skepticism,general,general
+CLM-BAL-0896,"Good progress at the bus stop: reliable buses, safer stops, and clear route updates. I appreciate the effort.",Positive,Positive,gratitude,gratitude,transport,transport
+CLM-BAL-0362,"I support the clinic appointment system because it gives patients shorter queues, available medicine, and clearer doctor schedules, and I appreciate the effort.",Positive,Positive,gratitude,gratitude,healthcare,healthcare
+CLM-BAL-0596,The goverment scheme portal keeps asking for the same documnts. People are angry about being ignored.,Negative,Negative,anger,anger,government_schemes,government_schemes
+CLM-BAL-0114,"I like parts of the clinic appointment system, yet patients still report medicine stockouts, delayed checkups, long queues, and unclear referrals; it is sad to see people left behind.",Mixed,Mixed,sadness,sadness,healthcare,healthcare
+CLM-BAL-0473,The report describes the reference note and the next scheduled update; it is sad to see people left behind.,Neutral,Neutral,sadness,sadness,general,general
+CLM-BAL-0516,"Honestly, the school support plan has good bits, but late textbooks, crowded classrooms, confusing fee notices, and unclear scholarship rules are still a mess for students and parents, and it is sad to see people left behind.",Mixed,Mixed,sadness,sadness,education,education
+CLM-BAL-0560,"The school support plan is working well for students and parents; better classrooms, useful lessons, and easier scholarship access, and I approve of the change.",Positive,Positive,approval,approval,education,education
+CLM-BAL-0830,"The reference note has clear wording, useful examples, and simple formatting, but broken links, missing context, vague wording, and confusing examples still need attention, and this needs urgent attention.",Mixed,Mixed,urgency,urgency,general,general
+CLM-BAL-0633,"The public bus service is working well for commuters; reliable buses, safer stops, and clear route updates, and I hope the next phase continues this progress.",Positive,Positive,hope,hope,transport,transport
+CLM-BAL-0851,"The notice about the welfare scheme portal lists the timeline, contact point, and next review date with no emotional wording.",Neutral,Neutral,none,none,government_schemes,government_schemes
+CLM-BAL-0954,"Honestly, the municipal service counter has good bits, but long queues, missing forms, repeated visits, and unclear token numbers are still a mess for residents, and this needs urgent attention.",Mixed,Mixed,urgency,urgency,public_services,public_services
+CLM-BAL-0528,"Please fix the welfare scheme portal. Pending subsidies, repeated document uploads, unclear eligibility, and slow approvals are causing real problems, and the instructions are confusing.",Negative,Negative,confusion,confusion,government_schemes,government_schemes
+CLM-BAL-0589,"Great, another update about the clinic appointment system while patients still deal with medicine stockouts, delayed checkups, long queues, and unclear referrals; I approve of the change.",Mixed,Mixed,approval,skepticism,healthcare,healthcare
+CLM-BAL-0194,"The municipal service counter is working well for residents; faster certificates, cleaner counters, and helpful staff, and I am happy with the improvement.",Positive,Positive,happiness,happiness,public_services,public_services
+CLM-BAL-0853,"The welfare scheme portal is working well for applicants; clear eligibility, timely benefits, and simple application tracking, and I trust the team to keep it reliable.",Positive,Positive,trust,trust,government_schemes,government_schemes
+CLM-BAL-0623,"I support the welfare scheme portal because it gives applicants clear eligibility, timely benefits, and simple application tracking, and I hope the next phase continues this progress.",Positive,Positive,hope,hope,government_schemes,government_schemes
+CLM-BAL-0817,"Residents still face long queues, missing forms, repeated visits, and unclear token numbers at the service office; the instructions are confusing.",Negative,Negative,confusion,confusion,public_services,public_services
+CLM-BAL-0939,"The welfare scheme portal has clear eligibility, timely benefits, and simple application tracking, but pending subsidies, repeated document uploads, unclear eligibility, and slow approvals still need attention, and I am skeptical that the promise will be kept.",Mixed,Mixed,skepticism,skepticism,government_schemes,government_schemes
+CLM-BAL-0679,"Students and parents still face late textbooks, crowded classrooms, confusing fee notices, and unclear scholarship rules at the school office; the result is disappointing.",Negative,Negative,disappointment,disappointment,education,education
+CLM-BAL-0915,"I support the welfare scheme portal because it gives applicants clear eligibility, timely benefits, and simple application tracking, and I approve of the change.",Positive,Positive,approval,approval,government_schemes,government_schemes
+CLM-BAL-0387,"The school support plan is working well for students and parents; better classrooms, useful lessons, and easier scholarship access, and I approve of the change.",Positive,Positive,approval,approval,education,education
+CLM-BAL-0462,"Honestly, the municipal service counter has good bits, but long queues, missing forms, repeated visits, and unclear token numbers are still a mess for residents, and I am skeptical that the promise will be kept.",Mixed,Mixed,skepticism,skepticism,public_services,public_services
+CLM-BAL-0350,"Good progress at the scheme help desk: clear eligibility, timely benefits, and simple application tracking. I appreciate the effort.",Positive,Positive,gratitude,gratitude,government_schemes,government_schemes
+CLM-BAL-0189,Can the team explain the current steps for the school support plan at the school office? I am concerned about the impact.,Neutral,Neutral,concern,concern,education,education
+CLM-BAL-0354,"I support the clinic appointment system because it gives patients shorter queues, available medicine, and clearer doctor schedules, and I trust the team to keep it reliable.",Positive,Positive,trust,trust,healthcare,healthcare
+CLM-BAL-0299,"Good progress at the health center: shorter queues, available medicine, and clearer doctor schedules. I trust the team to keep it reliable.",Positive,Positive,trust,trust,healthcare,healthcare
+CLM-BAL-0230,"I like parts of the public bus service, yet commuters still report frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes; I am happy with the improvement.",Mixed,Mixed,happiness,skepticism,transport,transport
+CLM-BAL-0006,"Please fix the public bus service. Frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes are causing real problems, and I am concerned about the impact.",Negative,Negative,concern,concern,transport,transport
+CLM-BAL-0580,"The public bus service is failing commuters because of frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes, and the repeated delays are frustrating.",Negative,Negative,frustration,frustration,transport,transport
+CLM-BAL-0017,"The notice about the welfare scheme portal lists the timeline, contact point, and next review date in a calm factual tone.",Neutral,Neutral,neutral,neutral,government_schemes,government_schemes
+CLM-BAL-0648,"The bus route notice lists new stops, fares, and arrival times.",Neutral,Neutral,neutral,none,transport,transport
+CLM-BAL-0002,"Applicants still face pending subsidies, repeated document uploads, unclear eligibility, and slow approvals at the scheme help desk; I am concerned about the impact.",Negative,Negative,concern,concern,government_schemes,government_schemes
+CLM-BAL-0039,Can the team explain the current steps for the reference note at the web page? I am concerned about the impact.,Neutral,Neutral,concern,concern,general,general
+CLM-BAL-0684,"The reference note is failing readers because of broken links, missing context, vague wording, and confusing examples, and the repeated delays are frustrating.",Negative,Negative,frustration,frustration,general,general
+CLM-BAL-0431,"I support the reference note because it gives readers clear wording, useful examples, and simple formatting, and I approve of the change.",Positive,Positive,approval,approval,general,general
+CLM-BAL-0698,"The municipal service counter is failing residents because of long queues, missing forms, repeated visits, and unclear token numbers, and families are afraid the problem will get worse.",Negative,Negative,fear,fear,public_services,public_services
+CLM-BAL-0393,"Honestly, the school support plan has good bits, but late textbooks, crowded classrooms, confusing fee notices, and unclear scholarship rules are still a mess for students and parents, and I am satisfied with the result.",Mixed,Mixed,satisfaction,satisfaction,education,education
+CLM-BAL-0595,"The notice about the municipal service counter lists the timeline and contact point, and this needs urgent attention.",Neutral,Neutral,urgency,urgency,public_services,public_services
+CLM-BAL-0399,"I like parts of the clinic appointment system, yet patients still report medicine stockouts, delayed checkups, long queues, and unclear referrals; I am happy with the improvement.",Mixed,Mixed,happiness,happiness,healthcare,healthcare
+CLM-BAL-0561,"The notice about the clinic appointment system lists the timeline and contact point, and I trust the team to keep it reliable.",Neutral,Neutral,trust,trust,healthcare,healthcare
+CLM-BAL-0077,"Good progress at the web page: clear wording, useful examples, and simple formatting. I am satisfied with the result.",Positive,Positive,satisfaction,satisfaction,general,general
+CLM-BAL-0887,Pubic buses are freqently late in peak hrs. The repeated delays are frustrating.,Negative,Negative,frustration,frustration,transport,transport
+CLM-BAL-0361,"The reference note has clear wording, useful examples, and simple formatting, but broken links, missing context, vague wording, and confusing examples still need attention, and the result is disappointing.",Mixed,Mixed,disappointment,disappointment,general,general
+CLM-BAL-0505,Can the team explain the current steps for the municipal service counter at the service office? I trust the team to keep it reliable.,Neutral,Neutral,trust,trust,public_services,public_services
+CLM-BAL-0677,"The welfare scheme portal is working well for applicants; clear eligibility, timely benefits, and simple application tracking, and I appreciate the effort.",Positive,Positive,gratitude,gratitude,government_schemes,government_schemes
+CLM-BAL-0716,Can the team explain the current steps for the school support plan at the school office? I am skeptical that the promise will be kept.,Neutral,Neutral,skepticism,skepticism,education,education
+CLM-BAL-0904,The report describes the clinic appointment system and the next scheduled update; this needs urgent attention.,Neutral,Neutral,urgency,urgency,healthcare,healthcare
+CLM-BAL-0784,"I like parts of the reference note, yet readers still report broken links, missing context, vague wording, and confusing examples; I trust the team to keep it reliable.",Mixed,Mixed,trust,trust,general,general
+CLM-BAL-0467,"The school support plan has better classrooms, useful lessons, and easier scholarship access, but late textbooks, crowded classrooms, confusing fee notices, and unclear scholarship rules still need attention, and I am skeptical that the promise will be kept.",Mixed,Mixed,skepticism,skepticism,education,education
+CLM-BAL-0139,The clinc appoinment page keeps dropping patient detials. Families are afraid the problem will get worse.,Negative,Negative,fear,fear,healthcare,healthcare
+CLM-BAL-0203,"Please fix the clinic appointment system. Medicine stockouts, delayed checkups, long queues, and unclear referrals are causing real problems, and it is sad to see people left behind.",Negative,Negative,sadness,sadness,healthcare,healthcare
+CLM-BAL-0972,"Honestly, the clinic appointment system has good bits, but medicine stockouts, delayed checkups, long queues, and unclear referrals are still a mess for patients, and people are angry about being ignored.",Mixed,Mixed,anger,anger,healthcare,healthcare
+CLM-BAL-0334,"Readers still face broken links, missing context, vague wording, and confusing examples at the web page; it is sad to see people left behind.",Negative,Negative,sadness,sadness,general,general
+CLM-BAL-0608,"Honestly, the welfare scheme portal has good bits, but pending subsidies, repeated document uploads, unclear eligibility, and slow approvals are still a mess for applicants, and families are afraid the problem will get worse.",Mixed,Mixed,fear,fear,government_schemes,government_schemes
+CLM-BAL-0376,"The welfare scheme portal has clear eligibility, timely benefits, and simple application tracking, but pending subsidies, repeated document uploads, unclear eligibility, and slow approvals still need attention, and the repeated delays are frustrating.",Mixed,Mixed,frustration,frustration,government_schemes,government_schemes
+CLM-BAL-0117,"Honestly, the clinic appointment system has good bits, but medicine stockouts, delayed checkups, long queues, and unclear referrals are still a mess for patients, and I approve of the change.",Mixed,Mixed,approval,skepticism,healthcare,healthcare
+CLM-BAL-0767,"Honestly, the public bus service has good bits, but frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes are still a mess for commuters, and families are afraid the problem will get worse.",Mixed,Mixed,fear,fear,transport,transport
+CLM-BAL-0523,Mount Everest is the highest mountain above sea level.,Neutral,Neutral,none,neutral,general,general
+CLM-BAL-0190,"I like parts of the clinic appointment system, yet patients still report medicine stockouts, delayed checkups, long queues, and unclear referrals; the instructions are confusing.",Mixed,Mixed,confusion,confusion,healthcare,healthcare
+CLM-BAL-0459,"I like parts of the public bus service, yet commuters still report frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes; I hope the next phase continues this progress.",Mixed,Mixed,hope,hope,transport,transport
+CLM-BAL-1016,"The report describes the school support plan, the school office, and the next scheduled update in a calm factual tone.",Neutral,Neutral,neutral,neutral,education,education
+CLM-BAL-0444,"The bus route notice lists new stops, fares, and arrival times.",Neutral,Neutral,neutral,none,transport,transport
+CLM-BAL-0186,"Great, another update about the school support plan while students and parents still deal with late textbooks, crowded classrooms, confusing fee notices, and unclear scholarship rules; families are afraid the problem will get worse.",Mixed,Mixed,fear,fear,education,education
+CLM-BAL-0035,"The reference note is failing readers because of broken links, missing context, vague wording, and confusing examples, and people are angry about being ignored.",Negative,Negative,anger,anger,general,general
+CLM-BAL-0913,"The clinic appointment system is working well for patients; shorter queues, available medicine, and clearer doctor schedules, and I am happy with the improvement.",Positive,Positive,happiness,happiness,healthcare,healthcare
+CLM-BAL-0443,"The notice about the reference note lists the timeline and contact point, and I am concerned about the impact.",Neutral,Neutral,concern,concern,general,general
+CLM-BAL-0507,"Good progress at the web page: clear wording, useful examples, and simple formatting. I am satisfied with the result.",Positive,Positive,satisfaction,satisfaction,general,general
+CLM-BAL-0242,"Honestly, the school support plan has good bits, but late textbooks, crowded classrooms, confusing fee notices, and unclear scholarship rules are still a mess for students and parents, and I am satisfied with the result.",Mixed,Mixed,satisfaction,satisfaction,education,education
+CLM-BAL-0175,"I support the reference note because it gives readers clear wording, useful examples, and simple formatting, and I am happy with the improvement.",Positive,Positive,happiness,happiness,general,general
+CLM-BAL-0993,The report describes the public bus service and the next scheduled update; the instructions are confusing.,Neutral,Neutral,confusion,confusion,transport,transport
+CLM-BAL-0665,"The scheme page lists eligibility rules, document requirements, and benefit dates.",Neutral,Neutral,neutral,none,government_schemes,government_schemes
+CLM-BAL-0671,"The school support plan is working well for students and parents; better classrooms, useful lessons, and easier scholarship access, and I trust the team to keep it reliable.",Positive,Positive,trust,trust,education,education
+CLM-BAL-0447,The clinc appoinment page keeps dropping patient detials. Families are afraid the problem will get worse.,Negative,Negative,fear,fear,healthcare,healthcare
+CLM-BAL-0897,"The clinic appointment system is failing patients because of medicine stockouts, delayed checkups, long queues, and unclear referrals, and the result is disappointing.",Negative,Negative,disappointment,disappointment,healthcare,healthcare
+CLM-BAL-0900,"Students and parents still face late textbooks, crowded classrooms, confusing fee notices, and unclear scholarship rules at the school office; I am skeptical that the promise will be kept.",Negative,Negative,skepticism,skepticism,education,education
+CLM-BAL-0587,"The clinic notice lists appointment hours, medicine pickup times, and referral desk details.",Neutral,Neutral,neutral,neutral,healthcare,healthcare
+CLM-BAL-0931,"The report describes the clinic appointment system, the health center, and the next scheduled update with no emotional wording.",Neutral,Neutral,none,none,healthcare,healthcare
+CLM-BAL-0057,"The notice about the public bus service lists the timeline and contact point, and this needs urgent attention.",Neutral,Neutral,urgency,urgency,transport,transport
+CLM-BAL-0381,"The bus route notice lists new stops, fares, and arrival times.",Neutral,Neutral,neutral,none,transport,transport
+CLM-BAL-0398,"Great, another update about the municipal service counter while residents still deal with long queues, missing forms, repeated visits, and unclear token numbers; the repeated delays are frustrating.",Mixed,Mixed,frustration,frustration,public_services,public_services
+CLM-BAL-0005,"The clinic appointment system has shorter queues, available medicine, and clearer doctor schedules, but medicine stockouts, delayed checkups, long queues, and unclear referrals still need attention, and I am skeptical that the promise will be kept.",Mixed,Mixed,skepticism,skepticism,healthcare,healthcare
+CLM-BAL-0263,"I like parts of the public bus service, yet commuters still report frequent peak-hour delays, skipped stops, overcrowding, and unclear route changes; I am happy with the improvement.",Mixed,Mixed,happiness,skepticism,transport,transport
+CLM-BAL-0917,"I support the school support plan because it gives students and parents better classrooms, useful lessons, and easier scholarship access, and I trust the team to keep it reliable.",Positive,Positive,trust,trust,education,education
+CLM-BAL-0640,"The welfare scheme portal is working well for applicants; clear eligibility, timely benefits, and simple application tracking, and I am satisfied with the result.",Positive,Positive,satisfaction,satisfaction,government_schemes,government_schemes
+CLM-BAL-0351,"The report describes the school support plan, the school office, and the next scheduled update in a calm factual tone.",Neutral,Neutral,neutral,neutral,education,education
+CLM-BAL-0151,"The notice about the public bus service lists the timeline and contact point, and I am skeptical that the promise will be kept.",Neutral,Neutral,skepticism,skepticism,transport,transport
+CLM-BAL-0193,"The clinic notice lists appointment hours, medicine pickup times, and referral desk details.",Neutral,Neutral,none,neutral,healthcare,healthcare
+CLM-BAL-0970,"Residents still face long queues, missing forms, repeated visits, and unclear token numbers at the service office; the repeated delays are frustrating.",Negative,Negative,frustration,frustration,public_services,public_services
+CLM-BAL-0537,"The welfare scheme portal has clear eligibility, timely benefits, and simple application tracking, but pending subsidies, repeated document uploads, unclear eligibility, and slow approvals still need attention, and families are afraid the problem will get worse.",Mixed,Mixed,fear,fear,government_schemes,government_schemes
+CLM-BAL-0753,"The clinic appointment system is working well for patients; shorter queues, available medicine, and clearer doctor schedules, and I trust the team to keep it reliable.",Positive,Positive,trust,trust,healthcare,healthcare
+CLM-BAL-0856,"Good progress at the school office: better classrooms, useful lessons, and easier scholarship access. I hope the next phase continues this progress.",Positive,Positive,hope,hope,education,education
+CLM-BAL-0984,"The notice about the welfare scheme portal lists the timeline, contact point, and next review date in a calm factual tone.",Neutral,Neutral,neutral,neutral,government_schemes,government_schemes
+CLM-BAL-0475,"The clinic appointment system is failing patients because of medicine stockouts, delayed checkups, long queues, and unclear referrals, and the result is disappointing.",Negative,Negative,disappointment,disappointment,healthcare,healthcare
+CLM-BAL-0583,"Great, another update about the municipal service counter while residents still deal with long queues, missing forms, repeated visits, and unclear token numbers; the instructions are confusing.",Mixed,Mixed,confusion,confusion,public_services,public_services
+CLM-BAL-0331,"Good progress at the scheme help desk: clear eligibility, timely benefits, and simple application tracking. I am happy with the improvement.",Positive,Positive,happiness,happiness,government_schemes,government_schemes
+CLM-BAL-0768,"I like parts of the municipal service counter, yet residents still report long queues, missing forms, repeated visits, and unclear token numbers; I am satisfied with the result.",Mixed,Mixed,satisfaction,satisfaction,public_services,public_services

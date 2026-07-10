@@ -17,6 +17,8 @@ EMOTION_LABELS = (
     "none",
     "approval",
     "gratitude",
+    "satisfaction",
+    "happiness",
     "hope",
     "trust",
     "concern",

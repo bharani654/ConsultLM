@@ -35,16 +35,17 @@ ai/data/raw/consultation_comments_sample_100.csv
 The improved local checkpoint now trains from:
 
 ```text
-ai/data/raw/consultation_comments_with_general_396.csv
+ai/data/raw/consultation_comments_balanced_1020.csv
 ```
 
-This expanded dataset is still small, but it adds out-of-domain coverage:
+This expanded dataset is still synthetic, but it is balanced across the current label heads:
 
-- 396 total rows.
-- 56 general non-consultation rows.
-- 60 neutral-emotion consultation rows across healthcare, education, transport, public services, and government schemes.
-- Explicit `neutral` emotion examples so neutral wording is not forced into expressive emotion labels.
-- Explicit `general` topic examples so random non-consultation comments have an out-of-domain class.
+- 1020 total rows.
+- 255 rows for each sentiment.
+- 60 rows for each emotion.
+- 170 rows for each topic.
+- Each topic has 10 examples for every emotion.
+- Difficult examples include factual statements, sarcastic comments, mixed opinions, long comments, short comments, spelling mistakes, and informal English.
 
 Future production-quality training should use cleaned processed datasets from `ai/data/processed/`.
 
@@ -86,6 +87,8 @@ Emotion:
 - `none`
 - `approval`
 - `gratitude`
+- `satisfaction`
+- `happiness`
 - `hope`
 - `trust`
 - `concern`
@@ -132,7 +135,7 @@ Default training settings:
 
 | Setting | Value |
 | --- | ---: |
-| Epochs | `12` for the improved local run |
+| Epochs | `14` for the improved local run |
 | Batch size | `16` |
 | Learning rate | `0.0003` |
 | Weight decay | `0.01` |
@@ -182,8 +185,9 @@ Validation metrics include the same losses plus:
 - `emotion_accuracy`
 - `topic_accuracy`
 - Macro precision, recall, and F1 for each head.
-- Per-class precision, recall, F1, and support for each head.
+- Per-class precision, recall, F1, accuracy, and support for each head.
 - Confusion matrices for each head.
+- Misclassified examples for each evaluation split.
 
 The test split is evaluated once after training completes. Training metrics are not reported as model accuracy.
 
@@ -191,12 +195,12 @@ The improved local run reached the following final validation and test metrics:
 
 | Split | Task | Accuracy | Macro precision | Macro recall | Macro F1 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Validation | Sentiment | `0.9831` | `0.9833` | `0.9750` | `0.9782` |
-| Validation | Emotion | `0.9492` | `0.8867` | `0.8756` | `0.8769` |
-| Validation | Topic | `0.8814` | `0.9064` | `0.8764` | `0.8827` |
-| Test | Sentiment | `0.9492` | `0.9594` | `0.9523` | `0.9536` |
-| Test | Emotion | `0.8644` | `0.8311` | `0.8156` | `0.7941` |
-| Test | Topic | `0.7966` | `0.8165` | `0.8032` | `0.8057` |
+| Validation | Sentiment | `1.0000` | `1.0000` | `1.0000` | `1.0000` |
+| Validation | Emotion | `0.9085` | `0.9324` | `0.9133` | `0.9179` |
+| Validation | Topic | `0.9869` | `0.9871` | `0.9884` | `0.9875` |
+| Test | Sentiment | `0.9935` | `0.9931` | `0.9932` | `0.9931` |
+| Test | Emotion | `0.9608` | `0.9477` | `0.9492` | `0.9471` |
+| Test | Topic | `0.9935` | `0.9944` | `0.9938` | `0.9940` |
 
 ## Outputs
 
@@ -215,6 +219,8 @@ training_config.json
 evaluation_summary.json
 validation_predictions.csv
 test_predictions.csv
+validation_misclassified_examples.csv
+test_misclassified_examples.csv
 validation_confusion_matrix_sentiment.csv
 validation_confusion_matrix_emotion.csv
 validation_confusion_matrix_topic.csv
@@ -237,7 +243,7 @@ From the repository root:
 
 ```powershell
 $env:PYTHONPATH='ai/src'
-python -m consultlm_ai.training --dataset-path ai/data/raw/consultation_comments_with_general_396.csv --run-id local-training-run --epochs 12 --batch-size 16 --learning-rate 0.0003 --validation-ratio 0.15 --test-ratio 0.15
+python -m consultlm_ai.training --dataset-path ai/data/raw/consultation_comments_balanced_1020.csv --run-id local-training-run --epochs 14 --batch-size 16 --learning-rate 0.0003 --validation-ratio 0.15 --test-ratio 0.15
 ```
 
 Optional example:

@@ -244,6 +244,8 @@ Initial labels:
 - `none`
 - `approval`
 - `gratitude`
+- `satisfaction`
+- `happiness`
 - `hope`
 - `trust`
 - `concern`
@@ -260,7 +262,7 @@ Initial labels:
 Output shape:
 
 ```text
-batch_size x 15
+batch_size x 17
 ```
 
 Future datasets may support multi-label emotion classification, but the first model should predict one primary emotion.

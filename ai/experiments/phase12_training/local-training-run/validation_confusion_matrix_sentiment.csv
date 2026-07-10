@@ -1,5 +1,5 @@
 actual\predicted,Positive,Negative,Neutral,Mixed
-Positive,11,0,0,0
-Negative,0,14,0,0
-Neutral,0,0,24,0
-Mixed,0,1,0,9
+Positive,36,0,0,0
+Negative,0,30,0,0
+Neutral,0,0,46,0
+Mixed,0,0,0,41

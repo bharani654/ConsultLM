@@ -124,18 +124,20 @@ Emotion labels:
 | `none` | 0 |
 | `approval` | 1 |
 | `gratitude` | 2 |
-| `hope` | 3 |
-| `trust` | 4 |
-| `concern` | 5 |
-| `frustration` | 6 |
-| `anger` | 7 |
-| `disappointment` | 8 |
-| `fear` | 9 |
-| `confusion` | 10 |
-| `skepticism` | 11 |
-| `sadness` | 12 |
-| `urgency` | 13 |
-| `neutral` | 14 |
+| `satisfaction` | 3 |
+| `happiness` | 4 |
+| `hope` | 5 |
+| `trust` | 6 |
+| `concern` | 7 |
+| `frustration` | 8 |
+| `anger` | 9 |
+| `disappointment` | 10 |
+| `fear` | 11 |
+| `confusion` | 12 |
+| `skepticism` | 13 |
+| `sadness` | 14 |
+| `urgency` | 15 |
+| `neutral` | 16 |
 
 Topic labels:
 

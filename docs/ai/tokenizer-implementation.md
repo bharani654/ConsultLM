@@ -27,7 +27,7 @@ The module provides:
 The current vocabulary artifacts were regenerated from:
 
 ```text
-ai/data/raw/consultation_comments_with_general_396.csv
+ai/data/raw/consultation_comments_balanced_1020.csv
 ```
 
 The `comment` column is used as the vocabulary source.
@@ -95,7 +95,7 @@ From the repository root, run:
 
 ```powershell
 $env:PYTHONPATH='ai/src'
-python -m consultlm_ai.tokenizer --dataset ai/data/raw/consultation_comments_with_general_396.csv --output-dir ai/tokenizer
+python -m consultlm_ai.tokenizer --dataset ai/data/raw/consultation_comments_balanced_1020.csv --output-dir ai/tokenizer
 ```
 
 If `python` is not available on PATH, use the local Python runtime configured for the development environment.

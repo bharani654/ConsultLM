@@ -175,6 +175,8 @@ Recommended values:
 - `none`
 - `approval`
 - `gratitude`
+- `satisfaction`
+- `happiness`
 - `hope`
 - `trust`
 - `concern`

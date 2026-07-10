@@ -39,6 +39,8 @@ Approved compact emotion labels:
 - `none`
 - `approval`
 - `gratitude`
+- `satisfaction`
+- `happiness`
 - `hope`
 - `trust`
 - `concern`
